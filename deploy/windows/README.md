@@ -4,8 +4,9 @@ Operational tooling for the Windows/IIS deployment of Pinakes — production,
 `pinakes.wacclearinghouse.org`, and the test host
 `testpinakes.wacclearinghouse.org`. The former Fly.io deployment (`fly.toml`,
 `Dockerfile`, gunicorn) is no longer production and uses none of this.
-`.github/workflows/fly-deploy.yml` still deploys it after every green Tests run
-on `main`, and `pinakes.xyz` now redirects to the Clearinghouse host.
+Its deploy workflow, `.github/workflows/fly-deploy.yml`, has been manual-only
+since 2026-10-18 (retirement: [`docs/runbooks/retire-fly.md`](../../docs/runbooks/retire-fly.md)),
+and `pinakes.xyz` now redirects to the Clearinghouse host.
 
 **Start here:** [`docs/WINDOWS-SERVER-RUNBOOK.md`](../../docs/WINDOWS-SERVER-RUNBOOK.md)
 is the step-by-step procedure. This file is just the inventory.

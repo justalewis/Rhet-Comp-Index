@@ -1,8 +1,22 @@
-# Fly.io continuous deployment.
+# Fly.io deployment of the former production app (rhet-comp-index).
 #
-# Trigger:  fires only when the Tests workflow (.github/workflows/test.yml)
-#           completes successfully on `main`. We use workflow_run rather
-#           than `push` so a failing test run blocks deploy.
+# Automatic deploys stopped 2026-10-18. Production has been the Windows
+# Server at the WAC Clearinghouse since 2026-09-19 (deploy/windows/), and
+# pinakes.xyz is served by the redirect Worker in deploy/xyz-redirect, so
+# nothing reaches this app. Deploying it on every green Tests run only kept
+# a stale copy alive: its database stopped receiving fetches on 2026-09-19
+# and never received the author-name removals processed on the server.
+# Retiring the app and its volume is a manual job; see
+# docs/runbooks/retire-fly.md.
+#
+# Until the app is destroyed this can still be run by hand from the Actions
+# tab. Once it is gone, delete this file together with fly.toml, the
+# Dockerfile and the FLY_API_TOKEN repository secret.
+#
+# Former trigger, kept for reference: on workflow_run of "Tests"
+# (types: completed, branches: [main]), deploying only when that run
+# succeeded.
+#
 # Strategy: --strategy immediate replaces the running machine in place,
 #           which is what we want since gunicorn is single-worker and
 #           rolling deploys would briefly serve from two instances racing
@@ -13,16 +27,12 @@
 
 name: Fly Deploy
 on:
-  workflow_run:
-    workflows: ["Tests"]
-    types: [completed]
-    branches: [main]
+  workflow_dispatch:
 jobs:
   deploy:
     name: Deploy app
     runs-on: ubuntu-latest
     concurrency: deploy-group
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     steps:
       - uses: actions/checkout@v4
       - uses: superfly/flyctl-actions/setup-flyctl@master

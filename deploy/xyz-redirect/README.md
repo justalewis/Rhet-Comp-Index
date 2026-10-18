@@ -52,8 +52,12 @@ The Worker takes over the domain through the two `routes` in `wrangler.toml`. Wh
 is still running, deleting those routes in the Cloudflare dashboard (Workers Routes on the
 `pinakes.xyz` zone), or running `npx wrangler delete`, puts `pinakes.xyz` back on Fly at once.
 
-Think before doing that. `fly-deploy.yml` keeps Fly's code current, but Fly's database is its own
+Think before doing that. Fly's code stopped being redeployed on 2026-10-18, and Fly's database is its own
 copy: the scheduled jobs that fed it stopped on 2026-09-19, and nothing done on the Clearinghouse
 server since then reaches it. Rolling back would serve that stale copy, without the articles
 fetched since the move and without any author-name removals processed on the server, so names
 removed there would show again on `pinakes.xyz`.
+
+Once the Fly app is retired ([`docs/runbooks/retire-fly.md`](../../docs/runbooks/retire-fly.md)), there is no
+rollback to Fly at all. Keep the proxied DNS records for both hostnames even then: the routes only run on
+proxied hostnames, and the Worker never forwards a request to whatever the records point at.

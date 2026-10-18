@@ -34,7 +34,7 @@ pytest                                       # full suite
 pytest --cov=. --cov-report=term-missing     # with coverage
 ```
 
-CI ([`test.yml`](.github/workflows/test.yml)) runs the same suite on pushes and pull requests to `main`. A red run blocks the deploy of the former Fly.io app (`fly-deploy.yml`), which is no longer production; the production server is updated by hand with `deploy/windows/Update-Pinakes.ps1` and does not check CI, so run the tests yourself before anything goes to `main`.
+CI ([`test.yml`](.github/workflows/test.yml)) runs the same suite on pushes and pull requests to `main`. Nothing deploys on a green run: `fly-deploy.yml`, which deployed the former Fly.io app, has been manual-only since 2026-10-18, and the production server is updated by hand with `deploy/windows/Update-Pinakes.ps1` and does not check CI, so run the tests yourself before anything goes to `main`.
 
 ## Style
 
