@@ -17,7 +17,7 @@
 
 ## 1. What differs from the Linux setup
 
-The repository was first built for a Linux container on Fly.io. The former Fly.io deployment (`fly.toml`, `Dockerfile`, gunicorn) is no longer production. `.github/workflows/fly-deploy.yml` still deploys it after every green Tests run on `main`, and `pinakes.xyz` now redirects to the Clearinghouse host. Four pieces of that setup do not translate to Windows and require local substitutions:
+The repository was first built for a Linux container on Fly.io. The former Fly.io deployment (`fly.toml`, `Dockerfile`, gunicorn) is no longer production. Its deploy workflow, `.github/workflows/fly-deploy.yml`, has been manual-only since 2026-10-18 (retirement: [runbooks/retire-fly.md](runbooks/retire-fly.md)), and `pinakes.xyz` now redirects to the Clearinghouse host. Four pieces of that setup do not translate to Windows and require local substitutions:
 
 | Linux/Fly.io (former production) | Windows Server | Why |
 |---|---|---|

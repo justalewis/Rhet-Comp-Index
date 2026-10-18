@@ -234,6 +234,6 @@ If any of these gaps materialise, treat the recovered DB as the authoritative st
 
 ## The former Fly.io deployment
 
-The former Fly.io deployment (`fly.toml`, `Dockerfile`, gunicorn) is no longer production. `.github/workflows/fly-deploy.yml` still deploys it after every green Tests run on `main`, and `pinakes.xyz` now redirects to the Clearinghouse host. This runbook was first written for it.
+The former Fly.io deployment (`fly.toml`, `Dockerfile`, gunicorn) is no longer production. Its deploy workflow, `.github/workflows/fly-deploy.yml`, has been manual-only since 2026-10-18 (retirement: [retire-fly.md](retire-fly.md)), and `pinakes.xyz` now redirects to the Clearinghouse host. This runbook was first written for it.
 
 `restore.py` still ends by printing that app's steps: `flyctl scale count app=0 scheduler=0`, an sftp upload to `/data/articles.db`, and `curl https://pinakes.xyz/health/ready`. None of them apply to the Windows server. The `scheduler` process group they name was removed in `fa25cae`, and `pinakes.xyz/health` now answers with a redirect.
