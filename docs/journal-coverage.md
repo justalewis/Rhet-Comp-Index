@@ -105,7 +105,7 @@ A journal's **gold OA** mark means it is listed in `GOLD_OA_JOURNALS` in journal
 
 ## Summary
 
-**70 venues** in total, 51 via CrossRef, 5 via RSS/OAI/WP, 11 via custom scraper, 1 via book-publisher scraper, 2 manually indexed. 35 are gold OA.
+**72 venues** in total, 53 via CrossRef, 5 via RSS/OAI/WP, 11 via custom scraper, 1 via book-publisher scraper, 2 manually indexed. 37 are gold OA.
 
 Journals appear in the sidebar and the Atlas in 8 groups: Composition & Writing Studies, Writing Research & Assessment, Rhetoric, Technical Communication, Writing Centers, WAC / Writing Across the Curriculum, Digital & Multimodal, Community Literacy.
 
