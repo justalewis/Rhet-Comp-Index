@@ -32,15 +32,15 @@ A journal's **gold OA** mark indicates that every article from this journal is o
 | The WAC Journal | 1544-4929 | ✓ |  |
 | Journal of Writing Analytics | 2474-7491 | ✓ |  |
 | Prompt: A Journal of Academic Writing Assignments | 2476-0943 | ✓ |  |
-| Peitho | 2169-0774 | ✓ |  |
+| Peitho | 2169-0774 | ✓ | Coalition of Feminist Scholars / WAC Clearinghouse. DOIs for the 2012–2024 issues and reference lists for the whole run deposited 2026. |
 | Double Helix | 2372-7497 | ✓ |  |
 | Open Words: Access and English Studies | 2690-392X | ✓ | WAC Clearinghouse — 136 DOIs, 2006–2023; references backfilled via CrossRef 2026-06 |
 | Revista Latinoamericana de Estudios de la Escritura | 2998-7016 | ✓ | No ISSN in its CrossRef deposits; selected by DOI prefix 10.37514/rle-j. and container title. One mis-registered duplicate DOI (2025.4.2.02) is excluded. |
 | Journal of Basic Writing | 0147-1635 | ✓ | WAC Clearinghouse. Whole run (1975 to present) has DOIs; no reference lists deposited. |
-| Language and Learning Across the Disciplines | 1091-7098 | ✓ | WAC Clearinghouse. Historical (1994 to 2003); predecessor of Across the Disciplines. |
-| Academic.Writing | 1552-325X | ✓ | WAC Clearinghouse. Historical (2000 to 2003); predecessor of Across the Disciplines. |
+| Language and Learning Across the Disciplines | 1091-7098 | ✓ | WAC Clearinghouse. Historical (1994 to 2003); predecessor of Across the Disciplines. Reference lists backfilled to CrossRef 2026. |
+| Academic.Writing | 1552-325X | ✓ | WAC Clearinghouse. Historical (2000 to 2003); predecessor of Across the Disciplines. Reference lists backfilled to CrossRef 2026. |
 | RhetNet | 2768-251X | ✓ | WAC Clearinghouse. Historical (1994 to 1997). |
-| Academic Labor: Research and Artistry | — (no ISSN) | ✓ | No ISSN in its CrossRef deposits; selected by DOI stem 10.37514/alr-j. and container title. |
+| Academic Labor: Research and Artistry | — (no ISSN) | ✓ | No ISSN in its CrossRef deposits; selected by DOI stem 10.37514/alr-j. and container title. Reference lists backfilled to CrossRef 2026. |
 | WLN: A Journal of Writing Center Scholarship | — (no ISSN) | ✓ | No ISSN in its CrossRef deposits; selected by DOI stem 10.37514/wln-j. and container title. Article-level DOIs for v40+ (2015 on) and, from 2026-11, the 1977–2015 back catalog. The older issue-level "Writing Lab Newsletter" rows are separate. |
 | Writing Spaces: Readings on Writing | — (book series, no ISSN) | ✓ | WAC Clearinghouse / Parlor Press. Edited volumes 1–6 (109 chapters, incl. the vol 1 introduction) and the Assignment and Activity Archive (112 items, Subjects = "Assignment and Activity Archive"), with deposited reference lists (1,619). DOIs registered 2026-11-25 and loaded from the deposit (`ingest_writing_spaces.py`, `data/writing_spaces.json`); the daily fetch selects new items by DOI stem 10.37514/wsp-b. with type book-chapter/other. The six volume DOIs are edited books (/books), not articles. |
 | Journal of Second Language Writing | 1060-3743 |  | Elsevier. No abstracts in CrossRef. |
@@ -52,7 +52,7 @@ A journal's **gold OA** mark indicates that every article from this journal is o
 | Written Language & Literacy | 1387-6732 |  | John Benjamins. |
 | Advances in the History of Rhetoric | 1936-0835 |  |  |
 | Assessing Writing | 1075-2935 |  |  |
-| Rhetoric of Health and Medicine | 2573-5063 | ✓ |  |
+| Rhetoric of Health and Medicine | 2573-5063 | ✓ | Reference lists backfilled to CrossRef 2026. |
 | Business and Professional Communication Quarterly | 2329-4922 |  |  |
 | IEEE Transactions on Professional Communication | 0361-1434 |  |  |
 | Reflections: A Journal of Community-Engaged Writing and Rhetoric | 1541-2075 | ✓ | WordPress. Archive page at /archive/ lists all articles with pipe-separated title/author format. ... |
@@ -60,7 +60,7 @@ A journal's **gold OA** mark indicates that every article from this journal is o
 | Argumentation | 0920-427X |  |  |
 | Res Rhetorica | 2392-3113 |  |  |
 | Rhetoric, Politics & Culture | 2693-7549 |  |  |
-| Journal of Writing Research | 2030-1006 |  |  |
+| Journal of Writing Research | 2030-1006 |  | ARLE (prefix 10.17239). Reference lists for the whole run (2008 on) backfilled to CrossRef 2026-11. |
 | Writing and Pedagogy | 1756-5839 |  |  |
 | Journal of Academic Writing | 2225-8973 |  |  |
 
