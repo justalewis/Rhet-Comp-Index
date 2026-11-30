@@ -1,0 +1,2589 @@
+{
+ "per_journal": [
+  {
+   "Journal": "College English",
+   "Articles": "10,688",
+   "Years": "1939–2026",
+   "With outbound": "218",
+   "Raw edges": "8,689",
+   "Resolved": "831 (9.6%)",
+   "With inbound": "915",
+   "Internal inbound edges": "3,496",
+   "Intra-journal %": "26.8%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "9,647",
+   "Pure sinks": "823",
+   "Hubs": "92"
+  },
+  {
+   "Journal": "College Composition and Communication",
+   "Articles": "6,945",
+   "Years": "1950–2026",
+   "With outbound": "231",
+   "Raw edges": "9,796",
+   "Resolved": "1,398 (14.3%)",
+   "With inbound": "1,231",
+   "Internal inbound edges": "5,730",
+   "Intra-journal %": "36.9%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "5,615",
+   "Pure sinks": "1,099",
+   "Hubs": "132"
+  },
+  {
+   "Journal": "Quarterly Journal of Speech",
+   "Articles": "6,593",
+   "Years": "1915–2026",
+   "With outbound": "2,448",
+   "Raw edges": "61,306",
+   "Resolved": "2,802 (4.6%)",
+   "With inbound": "1,351",
+   "Internal inbound edges": "3,949",
+   "Intra-journal %": "94.0%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "3,762",
+   "Pure sinks": "383",
+   "Hubs": "968"
+  },
+  {
+   "Journal": "IEEE Transactions on Professional Communication",
+   "Articles": "3,263",
+   "Years": "1972–2026",
+   "With outbound": "1,074",
+   "Raw edges": "40,018",
+   "Resolved": "4,433 (11.1%)",
+   "With inbound": "970",
+   "Internal inbound edges": "3,847",
+   "Intra-journal %": "42.7%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "2,002",
+   "Pure sinks": "187",
+   "Hubs": "783"
+  },
+  {
+   "Journal": "Rhetorica",
+   "Articles": "2,075",
+   "Years": "1983–2026",
+   "With outbound": "333",
+   "Raw edges": "2,337",
+   "Resolved": "71 (3.0%)",
+   "With inbound": "162",
+   "Internal inbound edges": "404",
+   "Intra-journal %": "66.2%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "1,698",
+   "Pure sinks": "44",
+   "Hubs": "118"
+  },
+  {
+   "Journal": "WLN: A Journal of Writing Center Scholarship",
+   "Articles": "1,804",
+   "Years": "1977–2026",
+   "With outbound": "607",
+   "Raw edges": "3,013",
+   "Resolved": "832 (27.6%)",
+   "With inbound": "199",
+   "Internal inbound edges": "282",
+   "Intra-journal %": "31.9%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "1,109",
+   "Pure sinks": "88",
+   "Hubs": "111"
+  },
+  {
+   "Journal": "Rhetoric Society Quarterly",
+   "Articles": "1,801",
+   "Years": "1976–2026",
+   "With outbound": "1,180",
+   "Raw edges": "42,515",
+   "Resolved": "2,408 (5.7%)",
+   "With inbound": "691",
+   "Internal inbound edges": "2,801",
+   "Intra-journal %": "42.9%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "563",
+   "Pure sinks": "58",
+   "Hubs": "633"
+  },
+  {
+   "Journal": "Research in the Teaching of English",
+   "Articles": "1,700",
+   "Years": "1967–2026",
+   "With outbound": "189",
+   "Raw edges": "9,422",
+   "Resolved": "417 (4.4%)",
+   "With inbound": "543",
+   "Internal inbound edges": "2,619",
+   "Intra-journal %": "50.4%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "1,055",
+   "Pure sinks": "456",
+   "Hubs": "87"
+  },
+  {
+   "Journal": "Computers and Composition",
+   "Articles": "1,686",
+   "Years": "1983–2027",
+   "With outbound": "1,092",
+   "Raw edges": "38,544",
+   "Resolved": "6,398 (16.6%)",
+   "With inbound": "933",
+   "Internal inbound edges": "5,188",
+   "Intra-journal %": "56.1%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "520",
+   "Pure sinks": "74",
+   "Hubs": "859"
+  },
+  {
+   "Journal": "Journal of Technical Writing and Communication",
+   "Articles": "1,545",
+   "Years": "1971–2026",
+   "With outbound": "1,218",
+   "Raw edges": "33,209",
+   "Resolved": "4,925 (14.8%)",
+   "With inbound": "896",
+   "Internal inbound edges": "3,887",
+   "Intra-journal %": "29.0%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "268",
+   "Pure sinks": "59",
+   "Hubs": "837"
+  },
+  {
+   "Journal": "Teaching English in the Two-Year College",
+   "Articles": "1,531",
+   "Years": "1996–2025",
+   "With outbound": "205",
+   "Raw edges": "4,930",
+   "Resolved": "539 (10.9%)",
+   "With inbound": "237",
+   "Internal inbound edges": "569",
+   "Intra-journal %": "48.2%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "1,153",
+   "Pure sinks": "173",
+   "Hubs": "64"
+  },
+  {
+   "Journal": "Journal of Second Language Writing",
+   "Articles": "1,451",
+   "Years": "1992–2027",
+   "With outbound": "1,004",
+   "Raw edges": "38,985",
+   "Resolved": "5,671 (14.5%)",
+   "With inbound": "661",
+   "Internal inbound edges": "4,144",
+   "Intra-journal %": "63.1%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "436",
+   "Pure sinks": "11",
+   "Hubs": "650"
+  },
+  {
+   "Journal": "Argumentation",
+   "Articles": "1,422",
+   "Years": "1987–2026",
+   "With outbound": "1,018",
+   "Raw edges": "32,257",
+   "Resolved": "1,724 (5.3%)",
+   "With inbound": "646",
+   "Internal inbound edges": "2,169",
+   "Intra-journal %": "89.0%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "318",
+   "Pure sinks": "86",
+   "Hubs": "560"
+  },
+  {
+   "Journal": "Rhetoric Review",
+   "Articles": "1,402",
+   "Years": "1982–2026",
+   "With outbound": "815",
+   "Raw edges": "28,807",
+   "Resolved": "2,153 (7.5%)",
+   "With inbound": "530",
+   "Internal inbound edges": "2,115",
+   "Intra-journal %": "33.3%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "535",
+   "Pure sinks": "52",
+   "Hubs": "478"
+  },
+  {
+   "Journal": "Argumentation and Advocacy",
+   "Articles": "1,261",
+   "Years": "1970–2026",
+   "With outbound": "972",
+   "Raw edges": "31,516",
+   "Resolved": "2,258 (7.2%)",
+   "With inbound": "392",
+   "Internal inbound edges": "1,012",
+   "Intra-journal %": "38.7%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "272",
+   "Pure sinks": "17",
+   "Hubs": "375"
+  },
+  {
+   "Journal": "Women's Studies in Communication",
+   "Articles": "1,254",
+   "Years": "1978–2026",
+   "With outbound": "668",
+   "Raw edges": "16,623",
+   "Resolved": "140 (0.8%)",
+   "With inbound": "108",
+   "Internal inbound edges": "131",
+   "Intra-journal %": "89.3%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "534",
+   "Pure sinks": "52",
+   "Hubs": "56"
+  },
+  {
+   "Journal": "JAC: A Journal of Rhetoric, Culture, and Politics",
+   "Articles": "1,180",
+   "Years": "1980–2014",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "1",
+   "Internal inbound edges": "1",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "0.0%",
+   "Isolates": "1,179",
+   "Pure sinks": "1",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Pedagogy",
+   "Articles": "1,151",
+   "Years": "2001–2026",
+   "With outbound": "968",
+   "Raw edges": "20,306",
+   "Resolved": "1,830 (9.0%)",
+   "With inbound": "445",
+   "Internal inbound edges": "1,063",
+   "Intra-journal %": "40.3%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "166",
+   "Pure sinks": "17",
+   "Hubs": "428"
+  },
+  {
+   "Journal": "Technical Communication Quarterly",
+   "Articles": "1,141",
+   "Years": "1992–2026",
+   "With outbound": "927",
+   "Raw edges": "32,411",
+   "Resolved": "6,204 (19.1%)",
+   "With inbound": "718",
+   "Internal inbound edges": "6,958",
+   "Intra-journal %": "37.6%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "183",
+   "Pure sinks": "31",
+   "Hubs": "687"
+  },
+  {
+   "Journal": "Assessing Writing",
+   "Articles": "1,090",
+   "Years": "1994–2027",
+   "With outbound": "856",
+   "Raw edges": "39,327",
+   "Resolved": "3,974 (10.1%)",
+   "With inbound": "594",
+   "Internal inbound edges": "3,509",
+   "Intra-journal %": "61.3%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "226",
+   "Pure sinks": "8",
+   "Hubs": "586"
+  },
+  {
+   "Journal": "Journal of Business and Technical Communication",
+   "Articles": "1,061",
+   "Years": "1989–2026",
+   "With outbound": "763",
+   "Raw edges": "28,350",
+   "Resolved": "3,844 (13.6%)",
+   "With inbound": "618",
+   "Internal inbound edges": "4,803",
+   "Intra-journal %": "26.2%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "277",
+   "Pure sinks": "21",
+   "Hubs": "597"
+  },
+  {
+   "Journal": "WPA: Writing Program Administration",
+   "Articles": "982",
+   "Years": "1977–2026",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "0",
+   "Internal inbound edges": "0",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "0.0%",
+   "Isolates": "982",
+   "Pure sinks": "0",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Written Communication",
+   "Articles": "926",
+   "Years": "1984–2026",
+   "With outbound": "810",
+   "Raw edges": "40,994",
+   "Resolved": "4,414 (10.8%)",
+   "With inbound": "654",
+   "Internal inbound edges": "5,777",
+   "Intra-journal %": "44.3%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "100",
+   "Pure sinks": "16",
+   "Hubs": "638"
+  },
+  {
+   "Journal": "Kairos: A Journal of Rhetoric, Technology, and Pedagogy",
+   "Articles": "914",
+   "Years": "1996–2026",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "0",
+   "Internal inbound edges": "0",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "0.0%",
+   "Isolates": "914",
+   "Pure sinks": "0",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Writing Center Journal",
+   "Articles": "914",
+   "Years": "1980–2026",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "247",
+   "Internal inbound edges": "736",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "97.3%",
+   "Isolates": "667",
+   "Pure sinks": "247",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Rhetoric & Public Affairs",
+   "Articles": "759",
+   "Years": "2010–2025",
+   "With outbound": "149",
+   "Raw edges": "11,891",
+   "Resolved": "134 (1.1%)",
+   "With inbound": "102",
+   "Internal inbound edges": "237",
+   "Intra-journal %": "38.1%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "554",
+   "Pure sinks": "56",
+   "Hubs": "46"
+  },
+  {
+   "Journal": "Philosophy & Rhetoric",
+   "Articles": "710",
+   "Years": "2005–2026",
+   "With outbound": "558",
+   "Raw edges": "19,034",
+   "Resolved": "897 (4.7%)",
+   "With inbound": "189",
+   "Internal inbound edges": "517",
+   "Intra-journal %": "20.1%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "149",
+   "Pure sinks": "3",
+   "Hubs": "186"
+  },
+  {
+   "Journal": "Discourse and Writing / Rédactologie",
+   "Articles": "629",
+   "Years": "1982–2026",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "5",
+   "Internal inbound edges": "5",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "624",
+   "Pure sinks": "5",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Journal of Basic Writing",
+   "Articles": "609",
+   "Years": "1975–2025",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "44",
+   "Internal inbound edges": "57",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "565",
+   "Pure sinks": "44",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Reflections: A Journal of Community-Engaged Writing and Rhetoric",
+   "Articles": "604",
+   "Years": "2000–2026",
+   "With outbound": "395",
+   "Raw edges": "7,409",
+   "Resolved": "646 (8.7%)",
+   "With inbound": "37",
+   "Internal inbound edges": "42",
+   "Intra-journal %": "0.6%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "206",
+   "Pure sinks": "3",
+   "Hubs": "34"
+  },
+  {
+   "Journal": "Composition Forum",
+   "Articles": "574",
+   "Years": "2005–2026",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "3",
+   "Internal inbound edges": "3",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "0.0%",
+   "Isolates": "571",
+   "Pure sinks": "3",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Peitho",
+   "Articles": "554",
+   "Years": "2012–2026",
+   "With outbound": "454",
+   "Raw edges": "11,224",
+   "Resolved": "1,055 (9.4%)",
+   "With inbound": "35",
+   "Internal inbound edges": "42",
+   "Intra-journal %": "3.3%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "98",
+   "Pure sinks": "2",
+   "Hubs": "33"
+  },
+  {
+   "Journal": "Business and Professional Communication Quarterly",
+   "Articles": "539",
+   "Years": "2014–2026",
+   "With outbound": "489",
+   "Raw edges": "21,271",
+   "Resolved": "1,671 (7.9%)",
+   "With inbound": "274",
+   "Internal inbound edges": "1,235",
+   "Intra-journal %": "58.0%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "42",
+   "Pure sinks": "8",
+   "Hubs": "266"
+  },
+  {
+   "Journal": "Enculturation",
+   "Articles": "499",
+   "Years": "—",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "1",
+   "Internal inbound edges": "1",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "0.0%",
+   "Isolates": "498",
+   "Pure sinks": "1",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Community Literacy Journal",
+   "Articles": "465",
+   "Years": "2001–2022",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "47",
+   "Internal inbound edges": "92",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "418",
+   "Pure sinks": "47",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Written Language & Literacy",
+   "Articles": "442",
+   "Years": "1998–2026",
+   "With outbound": "205",
+   "Raw edges": "8,375",
+   "Resolved": "241 (2.9%)",
+   "With inbound": "119",
+   "Internal inbound edges": "231",
+   "Intra-journal %": "85.1%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "156",
+   "Pure sinks": "81",
+   "Hubs": "38"
+  },
+  {
+   "Journal": "Communication Design Quarterly",
+   "Articles": "421",
+   "Years": "2012–2026",
+   "With outbound": "357",
+   "Raw edges": "10,459",
+   "Resolved": "1,953 (18.7%)",
+   "With inbound": "190",
+   "Internal inbound edges": "873",
+   "Intra-journal %": "13.5%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "52",
+   "Pure sinks": "12",
+   "Hubs": "178"
+  },
+  {
+   "Journal": "Composition Studies",
+   "Articles": "373",
+   "Years": "2016–2026",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "1",
+   "Internal inbound edges": "1",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "0.0%",
+   "Isolates": "372",
+   "Pure sinks": "1",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Across the Disciplines",
+   "Articles": "370",
+   "Years": "2004–2026",
+   "With outbound": "340",
+   "Raw edges": "10,888",
+   "Resolved": "1,866 (17.1%)",
+   "With inbound": "249",
+   "Internal inbound edges": "640",
+   "Intra-journal %": "23.4%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "24",
+   "Pure sinks": "6",
+   "Hubs": "243"
+  },
+  {
+   "Journal": "Writing Lab Newsletter",
+   "Articles": "354",
+   "Years": "1975–2013",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "0",
+   "Internal inbound edges": "0",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "0.0%",
+   "Isolates": "354",
+   "Pure sinks": "0",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Writing and Pedagogy",
+   "Articles": "345",
+   "Years": "2010–2026",
+   "With outbound": "81",
+   "Raw edges": "3,399",
+   "Resolved": "288 (8.5%)",
+   "With inbound": "64",
+   "Internal inbound edges": "147",
+   "Intra-journal %": "9.7%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "214",
+   "Pure sinks": "50",
+   "Hubs": "14"
+  },
+  {
+   "Journal": "KB Journal: The Journal of the Kenneth Burke Society",
+   "Articles": "339",
+   "Years": "2004–2023",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "0",
+   "Internal inbound edges": "0",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "0.0%",
+   "Isolates": "339",
+   "Pure sinks": "0",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "The WAC Journal",
+   "Articles": "336",
+   "Years": "1989–2024",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "89",
+   "Internal inbound edges": "210",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "247",
+   "Pure sinks": "89",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Res Rhetorica",
+   "Articles": "329",
+   "Years": "1970–2026",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "3",
+   "Internal inbound edges": "3",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "326",
+   "Pure sinks": "3",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Journal of Writing Research",
+   "Articles": "313",
+   "Years": "2008–2026",
+   "With outbound": "293",
+   "Raw edges": "15,842",
+   "Resolved": "1,838 (11.6%)",
+   "With inbound": "204",
+   "Internal inbound edges": "991",
+   "Intra-journal %": "26.8%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "16",
+   "Pure sinks": "4",
+   "Hubs": "200"
+  },
+  {
+   "Journal": "Advances in the History of Rhetoric",
+   "Articles": "312",
+   "Years": "1998–2019",
+   "With outbound": "238",
+   "Raw edges": "8,085",
+   "Resolved": "430 (5.3%)",
+   "With inbound": "85",
+   "Internal inbound edges": "189",
+   "Intra-journal %": "11.2%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "69",
+   "Pure sinks": "5",
+   "Hubs": "80"
+  },
+  {
+   "Journal": "Computers and Composition Digital Press",
+   "Articles": "307",
+   "Years": "2009–2026",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "0",
+   "Internal inbound edges": "0",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "0.0%",
+   "Isolates": "307",
+   "Pure sinks": "0",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Poroi",
+   "Articles": "267",
+   "Years": "2001–2026",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "57",
+   "Internal inbound edges": "168",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "210",
+   "Pure sinks": "57",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Journal of Academic Writing",
+   "Articles": "251",
+   "Years": "2011–2026",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "31",
+   "Internal inbound edges": "42",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "220",
+   "Pure sinks": "31",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Praxis: A Writing Center Journal",
+   "Articles": "245",
+   "Years": "2012–2026",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "1",
+   "Internal inbound edges": "1",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "0.0%",
+   "Isolates": "244",
+   "Pure sinks": "1",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Present Tense: A Journal of Rhetoric in Society",
+   "Articles": "241",
+   "Years": "2010–2026",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "1",
+   "Internal inbound edges": "1",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "0.0%",
+   "Isolates": "240",
+   "Pure sinks": "1",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "The Peer Review",
+   "Articles": "237",
+   "Years": "2015–2025",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "1",
+   "Internal inbound edges": "1",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "0.0%",
+   "Isolates": "236",
+   "Pure sinks": "1",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Pre/Text",
+   "Articles": "231",
+   "Years": "1980–2013",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "0",
+   "Internal inbound edges": "0",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "0.0%",
+   "Isolates": "231",
+   "Pure sinks": "0",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Writing Spaces: Readings on Writing",
+   "Articles": "221",
+   "Years": "2010–2026",
+   "With outbound": "203",
+   "Raw edges": "1,619",
+   "Resolved": "236 (14.6%)",
+   "With inbound": "54",
+   "Internal inbound edges": "127",
+   "Intra-journal %": "53.8%",
+   "OpenAlex %": "0.0%",
+   "Isolates": "18",
+   "Pure sinks": "0",
+   "Hubs": "54"
+  },
+  {
+   "Journal": "Rhetoric of Health and Medicine",
+   "Articles": "202",
+   "Years": "2018–2026",
+   "With outbound": "178",
+   "Raw edges": "8,097",
+   "Resolved": "1,022 (12.6%)",
+   "With inbound": "115",
+   "Internal inbound edges": "392",
+   "Intra-journal %": "25.2%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "19",
+   "Pure sinks": "5",
+   "Hubs": "110"
+  },
+  {
+   "Journal": "Literacy in Composition Studies",
+   "Articles": "198",
+   "Years": "2007–2026",
+   "With outbound": "138",
+   "Raw edges": "3,966",
+   "Resolved": "724 (18.3%)",
+   "With inbound": "94",
+   "Internal inbound edges": "343",
+   "Intra-journal %": "21.8%",
+   "OpenAlex %": "82.3%",
+   "Isolates": "48",
+   "Pure sinks": "12",
+   "Hubs": "82"
+  },
+  {
+   "Journal": "Journal of Response to Writing",
+   "Articles": "145",
+   "Years": "2015–2026",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "0",
+   "Internal inbound edges": "0",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "0.0%",
+   "Isolates": "145",
+   "Pure sinks": "0",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Open Words: Access and English Studies",
+   "Articles": "144",
+   "Years": "2006–2025",
+   "With outbound": "126",
+   "Raw edges": "2,446",
+   "Resolved": "418 (17.1%)",
+   "With inbound": "25",
+   "Internal inbound edges": "26",
+   "Intra-journal %": "4.3%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "17",
+   "Pure sinks": "1",
+   "Hubs": "24"
+  },
+  {
+   "Journal": "Prompt: A Journal of Academic Writing Assignments",
+   "Articles": "134",
+   "Years": "2016–2026",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "14",
+   "Internal inbound edges": "18",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "120",
+   "Pure sinks": "14",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Language and Learning Across the Disciplines",
+   "Articles": "131",
+   "Years": "1994–2003",
+   "With outbound": "92",
+   "Raw edges": "1,881",
+   "Resolved": "301 (16.0%)",
+   "With inbound": "27",
+   "Internal inbound edges": "36",
+   "Intra-journal %": "9.0%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "39",
+   "Pure sinks": "0",
+   "Hubs": "27"
+  },
+  {
+   "Journal": "Double Helix",
+   "Articles": "112",
+   "Years": "2012–2024",
+   "With outbound": "101",
+   "Raw edges": "2,028",
+   "Resolved": "199 (9.8%)",
+   "With inbound": "28",
+   "Internal inbound edges": "44",
+   "Intra-journal %": "17.6%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "11",
+   "Pure sinks": "0",
+   "Hubs": "28"
+  },
+  {
+   "Journal": "Basic Writing e-Journal",
+   "Articles": "108",
+   "Years": "1999–2020",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "0",
+   "Internal inbound edges": "0",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "0.0%",
+   "Isolates": "108",
+   "Pure sinks": "0",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Journal of Writing Analytics",
+   "Articles": "95",
+   "Years": "2017–2026",
+   "With outbound": "85",
+   "Raw edges": "4,272",
+   "Resolved": "786 (18.4%)",
+   "With inbound": "64",
+   "Internal inbound edges": "255",
+   "Intra-journal %": "24.9%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "8",
+   "Pure sinks": "2",
+   "Hubs": "62"
+  },
+  {
+   "Journal": "Academic Labor: Research and Artistry",
+   "Articles": "81",
+   "Years": "2017–2025",
+   "With outbound": "66",
+   "Raw edges": "1,910",
+   "Resolved": "136 (7.1%)",
+   "With inbound": "17",
+   "Internal inbound edges": "25",
+   "Intra-journal %": "17.6%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "15",
+   "Pure sinks": "0",
+   "Hubs": "17"
+  },
+  {
+   "Journal": "Academic.Writing",
+   "Articles": "76",
+   "Years": "2000–2003",
+   "With outbound": "24",
+   "Raw edges": "280",
+   "Resolved": "43 (15.4%)",
+   "With inbound": "2",
+   "Internal inbound edges": "4",
+   "Intra-journal %": "2.3%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "51",
+   "Pure sinks": "1",
+   "Hubs": "1"
+  },
+  {
+   "Journal": "Rhetoric, Politics & Culture",
+   "Articles": "72",
+   "Years": "2021–2024",
+   "With outbound": "7",
+   "Raw edges": "159",
+   "Resolved": "11 (6.9%)",
+   "With inbound": "3",
+   "Internal inbound edges": "3",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "88.9%",
+   "Isolates": "62",
+   "Pure sinks": "3",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Communication Design Quarterly Review",
+   "Articles": "65",
+   "Years": "2001–2012",
+   "With outbound": "5",
+   "Raw edges": "50",
+   "Resolved": "2 (4.0%)",
+   "With inbound": "4",
+   "Internal inbound edges": "4",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "59",
+   "Pure sinks": "1",
+   "Hubs": "3"
+  },
+  {
+   "Journal": "Journal of Multimodal Rhetorics",
+   "Articles": "55",
+   "Years": "2019–2026",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "0",
+   "Internal inbound edges": "0",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "0.0%",
+   "Isolates": "55",
+   "Pure sinks": "0",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Journal of Writing Assessment",
+   "Articles": "51",
+   "Years": "2021–2026",
+   "With outbound": "0",
+   "Raw edges": "0",
+   "Resolved": "0 (0.0%)",
+   "With inbound": "7",
+   "Internal inbound edges": "7",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "44",
+   "Pure sinks": "7",
+   "Hubs": "0"
+  },
+  {
+   "Journal": "Revista Latinoamericana de Estudios de la Escritura",
+   "Articles": "40",
+   "Years": "2024–2026",
+   "With outbound": "32",
+   "Raw edges": "1,136",
+   "Resolved": "36 (3.2%)",
+   "With inbound": "1",
+   "Internal inbound edges": "2",
+   "Intra-journal %": "5.6%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "8",
+   "Pure sinks": "0",
+   "Hubs": "1"
+  },
+  {
+   "Journal": "RhetNet",
+   "Articles": "32",
+   "Years": "1994–1997",
+   "With outbound": "3",
+   "Raw edges": "44",
+   "Resolved": "6 (13.6%)",
+   "With inbound": "0",
+   "Internal inbound edges": "0",
+   "Intra-journal %": "0.0%",
+   "OpenAlex %": "100.0%",
+   "Isolates": "29",
+   "Pure sinks": "0",
+   "Hubs": "0"
+  }
+ ],
+ "era": [
+  {
+   "Journal": "Academic Labor: Research and Artistry",
+   "Era": "2010s",
+   "Articles": "30",
+   "With outbound": "22",
+   "Yield %": "73.3%"
+  },
+  {
+   "Journal": "Academic Labor: Research and Artistry",
+   "Era": "2020+",
+   "Articles": "51",
+   "With outbound": "44",
+   "Yield %": "86.3%"
+  },
+  {
+   "Journal": "Academic.Writing",
+   "Era": "2000s",
+   "Articles": "76",
+   "With outbound": "24",
+   "Yield %": "31.6%"
+  },
+  {
+   "Journal": "Across the Disciplines",
+   "Era": "2000s",
+   "Articles": "85",
+   "With outbound": "70",
+   "Yield %": "82.4%"
+  },
+  {
+   "Journal": "Across the Disciplines",
+   "Era": "2010s",
+   "Articles": "182",
+   "With outbound": "171",
+   "Yield %": "94.0%"
+  },
+  {
+   "Journal": "Across the Disciplines",
+   "Era": "2020+",
+   "Articles": "103",
+   "With outbound": "99",
+   "Yield %": "96.1%"
+  },
+  {
+   "Journal": "Advances in the History of Rhetoric",
+   "Era": "pre-2000",
+   "Articles": "13",
+   "With outbound": "4",
+   "Yield %": "30.8%"
+  },
+  {
+   "Journal": "Advances in the History of Rhetoric",
+   "Era": "2000s",
+   "Articles": "102",
+   "With outbound": "79",
+   "Yield %": "77.5%"
+  },
+  {
+   "Journal": "Advances in the History of Rhetoric",
+   "Era": "2010s",
+   "Articles": "197",
+   "With outbound": "155",
+   "Yield %": "78.7%"
+  },
+  {
+   "Journal": "Argumentation",
+   "Era": "pre-2000",
+   "Articles": "488",
+   "With outbound": "209",
+   "Yield %": "42.8%"
+  },
+  {
+   "Journal": "Argumentation",
+   "Era": "2000s",
+   "Articles": "371",
+   "With outbound": "299",
+   "Yield %": "80.6%"
+  },
+  {
+   "Journal": "Argumentation",
+   "Era": "2010s",
+   "Articles": "315",
+   "With outbound": "281",
+   "Yield %": "89.2%"
+  },
+  {
+   "Journal": "Argumentation",
+   "Era": "2020+",
+   "Articles": "248",
+   "With outbound": "229",
+   "Yield %": "92.3%"
+  },
+  {
+   "Journal": "Argumentation and Advocacy",
+   "Era": "pre-2000",
+   "Articles": "669",
+   "With outbound": "463",
+   "Yield %": "69.2%"
+  },
+  {
+   "Journal": "Argumentation and Advocacy",
+   "Era": "2000s",
+   "Articles": "204",
+   "With outbound": "191",
+   "Yield %": "93.6%"
+  },
+  {
+   "Journal": "Argumentation and Advocacy",
+   "Era": "2010s",
+   "Articles": "239",
+   "With outbound": "203",
+   "Yield %": "84.9%"
+  },
+  {
+   "Journal": "Argumentation and Advocacy",
+   "Era": "2020+",
+   "Articles": "149",
+   "With outbound": "115",
+   "Yield %": "77.2%"
+  },
+  {
+   "Journal": "Assessing Writing",
+   "Era": "pre-2000",
+   "Articles": "107",
+   "With outbound": "64",
+   "Yield %": "59.8%"
+  },
+  {
+   "Journal": "Assessing Writing",
+   "Era": "2000s",
+   "Articles": "170",
+   "With outbound": "105",
+   "Yield %": "61.8%"
+  },
+  {
+   "Journal": "Assessing Writing",
+   "Era": "2010s",
+   "Articles": "316",
+   "With outbound": "236",
+   "Yield %": "74.7%"
+  },
+  {
+   "Journal": "Assessing Writing",
+   "Era": "2020+",
+   "Articles": "497",
+   "With outbound": "451",
+   "Yield %": "90.7%"
+  },
+  {
+   "Journal": "Basic Writing e-Journal",
+   "Era": "pre-2000",
+   "Articles": "9",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Basic Writing e-Journal",
+   "Era": "2000s",
+   "Articles": "51",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Basic Writing e-Journal",
+   "Era": "2010s",
+   "Articles": "42",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Basic Writing e-Journal",
+   "Era": "2020+",
+   "Articles": "6",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Business and Professional Communication Quarterly",
+   "Era": "2010s",
+   "Articles": "195",
+   "With outbound": "170",
+   "Yield %": "87.2%"
+  },
+  {
+   "Journal": "Business and Professional Communication Quarterly",
+   "Era": "2020+",
+   "Articles": "344",
+   "With outbound": "319",
+   "Yield %": "92.7%"
+  },
+  {
+   "Journal": "College Composition and Communication",
+   "Era": "pre-2000",
+   "Articles": "5,544",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "College Composition and Communication",
+   "Era": "2000s",
+   "Articles": "675",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "College Composition and Communication",
+   "Era": "2010s",
+   "Articles": "485",
+   "With outbound": "50",
+   "Yield %": "10.3%"
+  },
+  {
+   "Journal": "College Composition and Communication",
+   "Era": "2020+",
+   "Articles": "241",
+   "With outbound": "181",
+   "Yield %": "75.1%"
+  },
+  {
+   "Journal": "College English",
+   "Era": "pre-2000",
+   "Articles": "9,510",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "College English",
+   "Era": "2000s",
+   "Articles": "582",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "College English",
+   "Era": "2010s",
+   "Articles": "389",
+   "With outbound": "51",
+   "Yield %": "13.1%"
+  },
+  {
+   "Journal": "College English",
+   "Era": "2020+",
+   "Articles": "207",
+   "With outbound": "167",
+   "Yield %": "80.7%"
+  },
+  {
+   "Journal": "Communication Design Quarterly",
+   "Era": "2010s",
+   "Articles": "223",
+   "With outbound": "170",
+   "Yield %": "76.2%"
+  },
+  {
+   "Journal": "Communication Design Quarterly",
+   "Era": "2020+",
+   "Articles": "198",
+   "With outbound": "187",
+   "Yield %": "94.4%"
+  },
+  {
+   "Journal": "Communication Design Quarterly Review",
+   "Era": "2000s",
+   "Articles": "55",
+   "With outbound": "1",
+   "Yield %": "1.8%"
+  },
+  {
+   "Journal": "Communication Design Quarterly Review",
+   "Era": "2010s",
+   "Articles": "10",
+   "With outbound": "4",
+   "Yield %": "40.0%"
+  },
+  {
+   "Journal": "Community Literacy Journal",
+   "Era": "2000s",
+   "Articles": "89",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Community Literacy Journal",
+   "Era": "2010s",
+   "Articles": "208",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Community Literacy Journal",
+   "Era": "2020+",
+   "Articles": "168",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Composition Forum",
+   "Era": "2000s",
+   "Articles": "60",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Composition Forum",
+   "Era": "2010s",
+   "Articles": "293",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Composition Forum",
+   "Era": "2020+",
+   "Articles": "221",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Composition Studies",
+   "Era": "2010s",
+   "Articles": "88",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Composition Studies",
+   "Era": "2020+",
+   "Articles": "285",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Computers and Composition",
+   "Era": "pre-2000",
+   "Articles": "455",
+   "With outbound": "257",
+   "Yield %": "56.5%"
+  },
+  {
+   "Journal": "Computers and Composition",
+   "Era": "2000s",
+   "Articles": "430",
+   "With outbound": "256",
+   "Yield %": "59.5%"
+  },
+  {
+   "Journal": "Computers and Composition",
+   "Era": "2010s",
+   "Articles": "482",
+   "With outbound": "321",
+   "Yield %": "66.6%"
+  },
+  {
+   "Journal": "Computers and Composition",
+   "Era": "2020+",
+   "Articles": "319",
+   "With outbound": "258",
+   "Yield %": "80.9%"
+  },
+  {
+   "Journal": "Computers and Composition Digital Press",
+   "Era": "2000s",
+   "Articles": "1",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Computers and Composition Digital Press",
+   "Era": "2010s",
+   "Articles": "214",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Computers and Composition Digital Press",
+   "Era": "2020+",
+   "Articles": "92",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Discourse and Writing / Rédactologie",
+   "Era": "pre-2000",
+   "Articles": "348",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Discourse and Writing / Rédactologie",
+   "Era": "2000s",
+   "Articles": "114",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Discourse and Writing / Rédactologie",
+   "Era": "2010s",
+   "Articles": "52",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Discourse and Writing / Rédactologie",
+   "Era": "2020+",
+   "Articles": "115",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Double Helix",
+   "Era": "2010s",
+   "Articles": "71",
+   "With outbound": "61",
+   "Yield %": "85.9%"
+  },
+  {
+   "Journal": "Double Helix",
+   "Era": "2020+",
+   "Articles": "41",
+   "With outbound": "40",
+   "Yield %": "97.6%"
+  },
+  {
+   "Journal": "Enculturation",
+   "Era": "pre-2000",
+   "Articles": "76",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Enculturation",
+   "Era": "2000s",
+   "Articles": "112",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Enculturation",
+   "Era": "2010s",
+   "Articles": "196",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Enculturation",
+   "Era": "2020+",
+   "Articles": "65",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "IEEE Transactions on Professional Communication",
+   "Era": "pre-2000",
+   "Articles": "1,684",
+   "With outbound": "338",
+   "Yield %": "20.1%"
+  },
+  {
+   "Journal": "IEEE Transactions on Professional Communication",
+   "Era": "2000s",
+   "Articles": "621",
+   "With outbound": "295",
+   "Yield %": "47.5%"
+  },
+  {
+   "Journal": "IEEE Transactions on Professional Communication",
+   "Era": "2010s",
+   "Articles": "583",
+   "With outbound": "252",
+   "Yield %": "43.2%"
+  },
+  {
+   "Journal": "IEEE Transactions on Professional Communication",
+   "Era": "2020+",
+   "Articles": "375",
+   "With outbound": "189",
+   "Yield %": "50.4%"
+  },
+  {
+   "Journal": "JAC: A Journal of Rhetoric, Culture, and Politics",
+   "Era": "pre-2000",
+   "Articles": "500",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "JAC: A Journal of Rhetoric, Culture, and Politics",
+   "Era": "2000s",
+   "Articles": "546",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "JAC: A Journal of Rhetoric, Culture, and Politics",
+   "Era": "2010s",
+   "Articles": "134",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Journal of Academic Writing",
+   "Era": "2010s",
+   "Articles": "146",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Journal of Academic Writing",
+   "Era": "2020+",
+   "Articles": "105",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Journal of Basic Writing",
+   "Era": "pre-2000",
+   "Articles": "331",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Journal of Basic Writing",
+   "Era": "2000s",
+   "Articles": "135",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Journal of Basic Writing",
+   "Era": "2010s",
+   "Articles": "92",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Journal of Basic Writing",
+   "Era": "2020+",
+   "Articles": "51",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Journal of Business and Technical Communication",
+   "Era": "pre-2000",
+   "Articles": "344",
+   "With outbound": "218",
+   "Yield %": "63.4%"
+  },
+  {
+   "Journal": "Journal of Business and Technical Communication",
+   "Era": "2000s",
+   "Articles": "338",
+   "With outbound": "215",
+   "Yield %": "63.6%"
+  },
+  {
+   "Journal": "Journal of Business and Technical Communication",
+   "Era": "2010s",
+   "Articles": "215",
+   "With outbound": "184",
+   "Yield %": "85.6%"
+  },
+  {
+   "Journal": "Journal of Business and Technical Communication",
+   "Era": "2020+",
+   "Articles": "164",
+   "With outbound": "146",
+   "Yield %": "89.0%"
+  },
+  {
+   "Journal": "Journal of Multimodal Rhetorics",
+   "Era": "2010s",
+   "Articles": "17",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Journal of Multimodal Rhetorics",
+   "Era": "2020+",
+   "Articles": "38",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Journal of Response to Writing",
+   "Era": "2010s",
+   "Articles": "56",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Journal of Response to Writing",
+   "Era": "2020+",
+   "Articles": "89",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Journal of Second Language Writing",
+   "Era": "pre-2000",
+   "Articles": "198",
+   "With outbound": "106",
+   "Yield %": "53.5%"
+  },
+  {
+   "Journal": "Journal of Second Language Writing",
+   "Era": "2000s",
+   "Articles": "307",
+   "With outbound": "154",
+   "Yield %": "50.2%"
+  },
+  {
+   "Journal": "Journal of Second Language Writing",
+   "Era": "2010s",
+   "Articles": "470",
+   "With outbound": "353",
+   "Yield %": "75.1%"
+  },
+  {
+   "Journal": "Journal of Second Language Writing",
+   "Era": "2020+",
+   "Articles": "476",
+   "With outbound": "391",
+   "Yield %": "82.1%"
+  },
+  {
+   "Journal": "Journal of Technical Writing and Communication",
+   "Era": "pre-2000",
+   "Articles": "846",
+   "With outbound": "652",
+   "Yield %": "77.1%"
+  },
+  {
+   "Journal": "Journal of Technical Writing and Communication",
+   "Era": "2000s",
+   "Articles": "256",
+   "With outbound": "205",
+   "Yield %": "80.1%"
+  },
+  {
+   "Journal": "Journal of Technical Writing and Communication",
+   "Era": "2010s",
+   "Articles": "286",
+   "With outbound": "213",
+   "Yield %": "74.5%"
+  },
+  {
+   "Journal": "Journal of Technical Writing and Communication",
+   "Era": "2020+",
+   "Articles": "157",
+   "With outbound": "148",
+   "Yield %": "94.3%"
+  },
+  {
+   "Journal": "Journal of Writing Analytics",
+   "Era": "2010s",
+   "Articles": "44",
+   "With outbound": "44",
+   "Yield %": "100.0%"
+  },
+  {
+   "Journal": "Journal of Writing Analytics",
+   "Era": "2020+",
+   "Articles": "51",
+   "With outbound": "41",
+   "Yield %": "80.4%"
+  },
+  {
+   "Journal": "Journal of Writing Assessment",
+   "Era": "2020+",
+   "Articles": "51",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Journal of Writing Research",
+   "Era": "2000s",
+   "Articles": "15",
+   "With outbound": "13",
+   "Yield %": "86.7%"
+  },
+  {
+   "Journal": "Journal of Writing Research",
+   "Era": "2010s",
+   "Articles": "163",
+   "With outbound": "154",
+   "Yield %": "94.5%"
+  },
+  {
+   "Journal": "Journal of Writing Research",
+   "Era": "2020+",
+   "Articles": "135",
+   "With outbound": "126",
+   "Yield %": "93.3%"
+  },
+  {
+   "Journal": "KB Journal: The Journal of the Kenneth Burke Society",
+   "Era": "2000s",
+   "Articles": "71",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "KB Journal: The Journal of the Kenneth Burke Society",
+   "Era": "2010s",
+   "Articles": "198",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "KB Journal: The Journal of the Kenneth Burke Society",
+   "Era": "2020+",
+   "Articles": "66",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Kairos: A Journal of Rhetoric, Technology, and Pedagogy",
+   "Era": "pre-2000",
+   "Articles": "173",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Kairos: A Journal of Rhetoric, Technology, and Pedagogy",
+   "Era": "2000s",
+   "Articles": "332",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Kairos: A Journal of Rhetoric, Technology, and Pedagogy",
+   "Era": "2010s",
+   "Articles": "226",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Kairos: A Journal of Rhetoric, Technology, and Pedagogy",
+   "Era": "2020+",
+   "Articles": "183",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Language and Learning Across the Disciplines",
+   "Era": "pre-2000",
+   "Articles": "60",
+   "With outbound": "43",
+   "Yield %": "71.7%"
+  },
+  {
+   "Journal": "Language and Learning Across the Disciplines",
+   "Era": "2000s",
+   "Articles": "71",
+   "With outbound": "49",
+   "Yield %": "69.0%"
+  },
+  {
+   "Journal": "Literacy in Composition Studies",
+   "Era": "2000s",
+   "Articles": "1",
+   "With outbound": "1",
+   "Yield %": "100.0%"
+  },
+  {
+   "Journal": "Literacy in Composition Studies",
+   "Era": "2010s",
+   "Articles": "124",
+   "With outbound": "88",
+   "Yield %": "71.0%"
+  },
+  {
+   "Journal": "Literacy in Composition Studies",
+   "Era": "2020+",
+   "Articles": "73",
+   "With outbound": "49",
+   "Yield %": "67.1%"
+  },
+  {
+   "Journal": "Open Words: Access and English Studies",
+   "Era": "2000s",
+   "Articles": "31",
+   "With outbound": "30",
+   "Yield %": "96.8%"
+  },
+  {
+   "Journal": "Open Words: Access and English Studies",
+   "Era": "2010s",
+   "Articles": "76",
+   "With outbound": "68",
+   "Yield %": "89.5%"
+  },
+  {
+   "Journal": "Open Words: Access and English Studies",
+   "Era": "2020+",
+   "Articles": "37",
+   "With outbound": "28",
+   "Yield %": "75.7%"
+  },
+  {
+   "Journal": "Pedagogy",
+   "Era": "2000s",
+   "Articles": "476",
+   "With outbound": "388",
+   "Yield %": "81.5%"
+  },
+  {
+   "Journal": "Pedagogy",
+   "Era": "2010s",
+   "Articles": "438",
+   "With outbound": "376",
+   "Yield %": "85.8%"
+  },
+  {
+   "Journal": "Pedagogy",
+   "Era": "2020+",
+   "Articles": "237",
+   "With outbound": "204",
+   "Yield %": "86.1%"
+  },
+  {
+   "Journal": "Peitho",
+   "Era": "2010s",
+   "Articles": "193",
+   "With outbound": "142",
+   "Yield %": "73.6%"
+  },
+  {
+   "Journal": "Peitho",
+   "Era": "2020+",
+   "Articles": "361",
+   "With outbound": "312",
+   "Yield %": "86.4%"
+  },
+  {
+   "Journal": "Philosophy & Rhetoric",
+   "Era": "2000s",
+   "Articles": "137",
+   "With outbound": "99",
+   "Yield %": "72.3%"
+  },
+  {
+   "Journal": "Philosophy & Rhetoric",
+   "Era": "2010s",
+   "Articles": "348",
+   "With outbound": "267",
+   "Yield %": "76.7%"
+  },
+  {
+   "Journal": "Philosophy & Rhetoric",
+   "Era": "2020+",
+   "Articles": "225",
+   "With outbound": "192",
+   "Yield %": "85.3%"
+  },
+  {
+   "Journal": "Poroi",
+   "Era": "2000s",
+   "Articles": "60",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Poroi",
+   "Era": "2010s",
+   "Articles": "149",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Poroi",
+   "Era": "2020+",
+   "Articles": "58",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Praxis: A Writing Center Journal",
+   "Era": "2010s",
+   "Articles": "135",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Praxis: A Writing Center Journal",
+   "Era": "2020+",
+   "Articles": "110",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Pre/Text",
+   "Era": "pre-2000",
+   "Articles": "216",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Pre/Text",
+   "Era": "2000s",
+   "Articles": "8",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Pre/Text",
+   "Era": "2010s",
+   "Articles": "7",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Present Tense: A Journal of Rhetoric in Society",
+   "Era": "2010s",
+   "Articles": "199",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Present Tense: A Journal of Rhetoric in Society",
+   "Era": "2020+",
+   "Articles": "42",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Prompt: A Journal of Academic Writing Assignments",
+   "Era": "2010s",
+   "Articles": "33",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Prompt: A Journal of Academic Writing Assignments",
+   "Era": "2020+",
+   "Articles": "101",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Quarterly Journal of Speech",
+   "Era": "pre-2000",
+   "Articles": "5,525",
+   "With outbound": "2,363",
+   "Yield %": "42.8%"
+  },
+  {
+   "Journal": "Quarterly Journal of Speech",
+   "Era": "2000s",
+   "Articles": "295",
+   "With outbound": "84",
+   "Yield %": "28.5%"
+  },
+  {
+   "Journal": "Quarterly Journal of Speech",
+   "Era": "2010s",
+   "Articles": "421",
+   "With outbound": "1",
+   "Yield %": "0.2%"
+  },
+  {
+   "Journal": "Quarterly Journal of Speech",
+   "Era": "2020+",
+   "Articles": "352",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Reflections: A Journal of Community-Engaged Writing and Rhetoric",
+   "Era": "2000s",
+   "Articles": "198",
+   "With outbound": "112",
+   "Yield %": "56.6%"
+  },
+  {
+   "Journal": "Reflections: A Journal of Community-Engaged Writing and Rhetoric",
+   "Era": "2010s",
+   "Articles": "255",
+   "With outbound": "169",
+   "Yield %": "66.3%"
+  },
+  {
+   "Journal": "Reflections: A Journal of Community-Engaged Writing and Rhetoric",
+   "Era": "2020+",
+   "Articles": "151",
+   "With outbound": "114",
+   "Yield %": "75.5%"
+  },
+  {
+   "Journal": "Res Rhetorica",
+   "Era": "pre-2000",
+   "Articles": "10",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Res Rhetorica",
+   "Era": "2010s",
+   "Articles": "53",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Res Rhetorica",
+   "Era": "2020+",
+   "Articles": "266",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Research in the Teaching of English",
+   "Era": "pre-2000",
+   "Articles": "913",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Research in the Teaching of English",
+   "Era": "2000s",
+   "Articles": "265",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Research in the Teaching of English",
+   "Era": "2010s",
+   "Articles": "318",
+   "With outbound": "33",
+   "Yield %": "10.4%"
+  },
+  {
+   "Journal": "Research in the Teaching of English",
+   "Era": "2020+",
+   "Articles": "204",
+   "With outbound": "156",
+   "Yield %": "76.5%"
+  },
+  {
+   "Journal": "Revista Latinoamericana de Estudios de la Escritura",
+   "Era": "2020+",
+   "Articles": "40",
+   "With outbound": "32",
+   "Yield %": "80.0%"
+  },
+  {
+   "Journal": "RhetNet",
+   "Era": "pre-2000",
+   "Articles": "32",
+   "With outbound": "3",
+   "Yield %": "9.4%"
+  },
+  {
+   "Journal": "Rhetoric & Public Affairs",
+   "Era": "2010s",
+   "Articles": "522",
+   "With outbound": "103",
+   "Yield %": "19.7%"
+  },
+  {
+   "Journal": "Rhetoric & Public Affairs",
+   "Era": "2020+",
+   "Articles": "237",
+   "With outbound": "46",
+   "Yield %": "19.4%"
+  },
+  {
+   "Journal": "Rhetoric Review",
+   "Era": "pre-2000",
+   "Articles": "499",
+   "With outbound": "284",
+   "Yield %": "56.9%"
+  },
+  {
+   "Journal": "Rhetoric Review",
+   "Era": "2000s",
+   "Articles": "312",
+   "With outbound": "171",
+   "Yield %": "54.8%"
+  },
+  {
+   "Journal": "Rhetoric Review",
+   "Era": "2010s",
+   "Articles": "384",
+   "With outbound": "219",
+   "Yield %": "57.0%"
+  },
+  {
+   "Journal": "Rhetoric Review",
+   "Era": "2020+",
+   "Articles": "207",
+   "With outbound": "141",
+   "Yield %": "68.1%"
+  },
+  {
+   "Journal": "Rhetoric Society Quarterly",
+   "Era": "pre-2000",
+   "Articles": "740",
+   "With outbound": "358",
+   "Yield %": "48.4%"
+  },
+  {
+   "Journal": "Rhetoric Society Quarterly",
+   "Era": "2000s",
+   "Articles": "294",
+   "With outbound": "217",
+   "Yield %": "73.8%"
+  },
+  {
+   "Journal": "Rhetoric Society Quarterly",
+   "Era": "2010s",
+   "Articles": "420",
+   "With outbound": "320",
+   "Yield %": "76.2%"
+  },
+  {
+   "Journal": "Rhetoric Society Quarterly",
+   "Era": "2020+",
+   "Articles": "347",
+   "With outbound": "285",
+   "Yield %": "82.1%"
+  },
+  {
+   "Journal": "Rhetoric of Health and Medicine",
+   "Era": "2010s",
+   "Articles": "40",
+   "With outbound": "40",
+   "Yield %": "100.0%"
+  },
+  {
+   "Journal": "Rhetoric of Health and Medicine",
+   "Era": "2020+",
+   "Articles": "162",
+   "With outbound": "138",
+   "Yield %": "85.2%"
+  },
+  {
+   "Journal": "Rhetoric, Politics & Culture",
+   "Era": "2020+",
+   "Articles": "72",
+   "With outbound": "7",
+   "Yield %": "9.7%"
+  },
+  {
+   "Journal": "Rhetorica",
+   "Era": "pre-2000",
+   "Articles": "548",
+   "With outbound": "242",
+   "Yield %": "44.2%"
+  },
+  {
+   "Journal": "Rhetorica",
+   "Era": "2000s",
+   "Articles": "492",
+   "With outbound": "91",
+   "Yield %": "18.5%"
+  },
+  {
+   "Journal": "Rhetorica",
+   "Era": "2010s",
+   "Articles": "738",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Rhetorica",
+   "Era": "2020+",
+   "Articles": "297",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Teaching English in the Two-Year College",
+   "Era": "pre-2000",
+   "Articles": "221",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Teaching English in the Two-Year College",
+   "Era": "2000s",
+   "Articles": "583",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Teaching English in the Two-Year College",
+   "Era": "2010s",
+   "Articles": "506",
+   "With outbound": "50",
+   "Yield %": "9.9%"
+  },
+  {
+   "Journal": "Teaching English in the Two-Year College",
+   "Era": "2020+",
+   "Articles": "221",
+   "With outbound": "155",
+   "Yield %": "70.1%"
+  },
+  {
+   "Journal": "Technical Communication Quarterly",
+   "Era": "pre-2000",
+   "Articles": "270",
+   "With outbound": "184",
+   "Yield %": "68.1%"
+  },
+  {
+   "Journal": "Technical Communication Quarterly",
+   "Era": "2000s",
+   "Articles": "325",
+   "With outbound": "251",
+   "Yield %": "77.2%"
+  },
+  {
+   "Journal": "Technical Communication Quarterly",
+   "Era": "2010s",
+   "Articles": "263",
+   "With outbound": "228",
+   "Yield %": "86.7%"
+  },
+  {
+   "Journal": "Technical Communication Quarterly",
+   "Era": "2020+",
+   "Articles": "283",
+   "With outbound": "264",
+   "Yield %": "93.3%"
+  },
+  {
+   "Journal": "The Peer Review",
+   "Era": "2010s",
+   "Articles": "72",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "The Peer Review",
+   "Era": "2020+",
+   "Articles": "139",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "The WAC Journal",
+   "Era": "pre-2000",
+   "Articles": "129",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "The WAC Journal",
+   "Era": "2000s",
+   "Articles": "86",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "The WAC Journal",
+   "Era": "2010s",
+   "Articles": "78",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "The WAC Journal",
+   "Era": "2020+",
+   "Articles": "43",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "WLN: A Journal of Writing Center Scholarship",
+   "Era": "pre-2000",
+   "Articles": "996",
+   "With outbound": "264",
+   "Yield %": "26.5%"
+  },
+  {
+   "Journal": "WLN: A Journal of Writing Center Scholarship",
+   "Era": "2000s",
+   "Articles": "424",
+   "With outbound": "252",
+   "Yield %": "59.4%"
+  },
+  {
+   "Journal": "WLN: A Journal of Writing Center Scholarship",
+   "Era": "2010s",
+   "Articles": "228",
+   "With outbound": "91",
+   "Yield %": "39.9%"
+  },
+  {
+   "Journal": "WLN: A Journal of Writing Center Scholarship",
+   "Era": "2020+",
+   "Articles": "156",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "WPA: Writing Program Administration",
+   "Era": "pre-2000",
+   "Articles": "328",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "WPA: Writing Program Administration",
+   "Era": "2000s",
+   "Articles": "199",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "WPA: Writing Program Administration",
+   "Era": "2010s",
+   "Articles": "254",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "WPA: Writing Program Administration",
+   "Era": "2020+",
+   "Articles": "201",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Women's Studies in Communication",
+   "Era": "pre-2000",
+   "Articles": "538",
+   "With outbound": "193",
+   "Yield %": "35.9%"
+  },
+  {
+   "Journal": "Women's Studies in Communication",
+   "Era": "2000s",
+   "Articles": "247",
+   "With outbound": "168",
+   "Yield %": "68.0%"
+  },
+  {
+   "Journal": "Women's Studies in Communication",
+   "Era": "2010s",
+   "Articles": "280",
+   "With outbound": "208",
+   "Yield %": "74.3%"
+  },
+  {
+   "Journal": "Women's Studies in Communication",
+   "Era": "2020+",
+   "Articles": "189",
+   "With outbound": "99",
+   "Yield %": "52.4%"
+  },
+  {
+   "Journal": "Writing Center Journal",
+   "Era": "pre-2000",
+   "Articles": "353",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Writing Center Journal",
+   "Era": "2000s",
+   "Articles": "222",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Writing Center Journal",
+   "Era": "2010s",
+   "Articles": "174",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Writing Center Journal",
+   "Era": "2020+",
+   "Articles": "165",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Writing Lab Newsletter",
+   "Era": "pre-2000",
+   "Articles": "240",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Writing Lab Newsletter",
+   "Era": "2000s",
+   "Articles": "94",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Writing Lab Newsletter",
+   "Era": "2010s",
+   "Articles": "20",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Writing Spaces: Readings on Writing",
+   "Era": "2010s",
+   "Articles": "38",
+   "With outbound": "35",
+   "Yield %": "92.1%"
+  },
+  {
+   "Journal": "Writing Spaces: Readings on Writing",
+   "Era": "2020+",
+   "Articles": "183",
+   "With outbound": "168",
+   "Yield %": "91.8%"
+  },
+  {
+   "Journal": "Writing and Pedagogy",
+   "Era": "2010s",
+   "Articles": "245",
+   "With outbound": "0",
+   "Yield %": "0.0%"
+  },
+  {
+   "Journal": "Writing and Pedagogy",
+   "Era": "2020+",
+   "Articles": "100",
+   "With outbound": "81",
+   "Yield %": "81.0%"
+  },
+  {
+   "Journal": "Written Communication",
+   "Era": "pre-2000",
+   "Articles": "338",
+   "With outbound": "291",
+   "Yield %": "86.1%"
+  },
+  {
+   "Journal": "Written Communication",
+   "Era": "2000s",
+   "Articles": "188",
+   "With outbound": "162",
+   "Yield %": "86.2%"
+  },
+  {
+   "Journal": "Written Communication",
+   "Era": "2010s",
+   "Articles": "198",
+   "With outbound": "163",
+   "Yield %": "82.3%"
+  },
+  {
+   "Journal": "Written Communication",
+   "Era": "2020+",
+   "Articles": "202",
+   "With outbound": "194",
+   "Yield %": "96.0%"
+  },
+  {
+   "Journal": "Written Language & Literacy",
+   "Era": "pre-2000",
+   "Articles": "48",
+   "With outbound": "19",
+   "Yield %": "39.6%"
+  },
+  {
+   "Journal": "Written Language & Literacy",
+   "Era": "2000s",
+   "Articles": "179",
+   "With outbound": "31",
+   "Yield %": "17.3%"
+  },
+  {
+   "Journal": "Written Language & Literacy",
+   "Era": "2010s",
+   "Articles": "141",
+   "With outbound": "83",
+   "Yield %": "58.9%"
+  },
+  {
+   "Journal": "Written Language & Literacy",
+   "Era": "2020+",
+   "Articles": "74",
+   "With outbound": "72",
+   "Yield %": "97.3%"
+  }
+ ],
+ "totals": [
+  [
+   "69,397",
+   "articles indexed"
+  ],
+  [
+   "71",
+   "journals"
+  ],
+  [
+   "7,247",
+   "book and chapter records"
+  ],
+  [
+   "719,120",
+   "citation edges"
+  ],
+  [
+   "72,205",
+   "edges resolved to index (10.0%)"
+  ],
+  [
+   "22,215",
+   "articles with outbound citations"
+  ],
+  [
+   "16,029",
+   "articles cited from inside the index"
+  ],
+  [
+   "62,324",
+   "OpenAlex-enriched (89.8%)"
+  ]
+ ]
+}

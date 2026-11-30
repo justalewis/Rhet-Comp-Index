@@ -8,6 +8,8 @@ Orchestrates all data-fetching and enrichment scripts in the correct order:
   2. RSS feed fetch                 (web-native journals with feeds)
   3. Web scraper                    (journals requiring HTML scraping)
   4. Citation harvester             (CrossRef reference lists for new articles)
+ 13. Reference refresh              (re-harvest articles CrossRef re-deposited since harvest,
+                                     e.g. a references backfill to existing DOIs)
   5. OpenAlex enrichment            (abstracts, OA status, affiliations)
   6. LiCS reference scrape          (HTML galley references)
   7. Retag + FTS rebuild            (apply tagger rules, rebuild search index)
@@ -18,7 +20,7 @@ block the rest. Logs to stdout (captured by cron to /tmp/weekly.log).
 
 Usage:
     python weekly_maintenance.py          # run full pipeline
-    python weekly_maintenance.py --step N # run only step N (1-12)
+    python weekly_maintenance.py --step N # run only step N (1-13)
 """
 
 import argparse
@@ -64,6 +66,20 @@ def step_4_citations():
     from cite_fetcher import run_fetch
     run_fetch(limit=None, rebuild=False)
     log.info("Citation harvester complete.")
+
+
+def step_13_ref_refresh():
+    """Re-harvest reference lists that changed on CrossRef after we harvested them.
+
+    Step 4 only visits never-harvested articles, so a references-only deposit to
+    existing DOIs (a backfill) never reached Pinakes. This finds every CrossRef
+    journal's works deposited since its last harvest and re-harvests the ones
+    newer than their references_fetched_at (see ref_refresh.py)."""
+    from ref_refresh import run
+    result = run()
+    if result["errors"]:
+        raise RuntimeError(f"reference refresh had {result['errors']} error(s): {result}")
+    return result
 
 
 def step_5_openalex():
@@ -166,6 +182,7 @@ STEPS = [
     (2, "RSS feed fetch",                 step_2_rss),
     (3, "Web scraper",                    step_3_scraper),
     (4, "Citation harvester",             step_4_citations),
+    (13, "Reference refresh (re-deposits)", step_13_ref_refresh),
     (5, "OpenAlex enrichment",            step_5_openalex),
     (6, "LiCS reference scrape",          step_6_lics_refs),
     (7, "Retag + FTS rebuild",            step_7_retag),
@@ -226,7 +243,7 @@ def run_pipeline(only_step=None, steps=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Weekly data maintenance pipeline for Pinakes.")
     parser.add_argument("--step", type=int, default=None,
-                        help="Run only step N (1-12). Omit to run all steps.")
+                        help="Run only step N (1-13). Omit to run all steps.")
     args = parser.parse_args()
 
     sys.exit(run_pipeline(only_step=args.step))
