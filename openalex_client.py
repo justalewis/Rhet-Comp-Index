@@ -114,6 +114,49 @@ def cache_get(key, max_age_days=CACHE_DAYS):
     return json.loads(row[0])
 
 
+def cache_get_many(keys, max_age_days=CACHE_DAYS):
+    """{key: payload} for the fresh entries among `keys`, over one connection.
+    For batch jobs (openalex_refs.py) that look up thousands of keys."""
+    keys = list(dict.fromkeys(keys))
+    out = {}
+    if not keys:
+        return out
+    cutoff = datetime.now(timezone.utc) - timedelta(days=max_age_days)
+    try:
+        conn = _cache_conn()
+        try:
+            for i in range(0, len(keys), 500):
+                chunk = keys[i:i + 500]
+                for key, payload, fetched in conn.execute(
+                        f"SELECT key, payload, fetched_at FROM cache WHERE key IN "
+                        f"({','.join('?' * len(chunk))})", chunk):
+                    if datetime.fromisoformat(fetched) >= cutoff:
+                        out[key] = json.loads(payload)
+        finally:
+            conn.close()
+    except sqlite3.Error:
+        return out
+    return out
+
+
+def cache_put_many(items):
+    """Write {key: payload} in one transaction."""
+    if not items:
+        return
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    try:
+        conn = _cache_conn()
+        try:
+            with conn:
+                conn.executemany("INSERT OR REPLACE INTO cache (key, payload, fetched_at) "
+                                 "VALUES (?, ?, ?)",
+                                 [(k, json.dumps(v), now) for k, v in items.items()])
+        finally:
+            conn.close()
+    except sqlite3.Error as exc:
+        log.warning("openalex cache write failed: %s", exc)
+
+
 def cache_put(key, payload):
     try:
         with _cache_conn() as conn:

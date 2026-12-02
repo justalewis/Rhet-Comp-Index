@@ -75,7 +75,10 @@ def citers_by_doi(doi):
     Returns {"doi", "seed", "citers"}. `seed` is the in-index article that
     owns the DOI, or None when the work is outside the index. Each citer
     carries `linked_by`: 'doi' when its reference to the work carries the
-    DOI, 'title' when ref_matcher.py linked it by title and author.
+    DOI, 'title' when ref_matcher.py linked it by title and author, and
+    'openalex-id' when OpenAlex identified the work (a seed without a DOI).
+    `via_openalex` is True when the citer's reference list came from OpenAlex
+    (openalex_refs.py) rather than its publisher.
     """
     doi = normalize_doi(doi)
     if not doi:
@@ -96,7 +99,10 @@ def citers_by_doi(doi):
             params += seed_ids
         rows = conn.execute(f"""
             SELECT {_ARTICLE_COLS},
-                   MAX(CASE WHEN c.target_doi = ? THEN 1 ELSE 0 END) AS by_doi
+                   MAX(CASE WHEN c.target_doi = ? THEN 1 ELSE 0 END) AS by_doi,
+                   MAX(CASE WHEN c.match_method = 'title' THEN 1 ELSE 0 END) AS by_title,
+                   MAX(CASE WHEN c.ref_source IS NULL OR c.ref_source != 'openalex'
+                            THEN 1 ELSE 0 END) AS from_publisher
             FROM citations c
             JOIN articles a ON a.id = c.source_article_id
             WHERE c.target_doi = ?{id_clause}
@@ -106,7 +112,9 @@ def citers_by_doi(doi):
     citers = []
     for r in rows:
         d = dict(r)
-        d["linked_by"] = "doi" if d.pop("by_doi") else "title"
+        by_doi, by_title = d.pop("by_doi"), d.pop("by_title")
+        d["linked_by"] = "doi" if by_doi else "title" if by_title else "openalex-id"
+        d["via_openalex"] = not d.pop("from_publisher")
         citers.append(d)
     return {"doi": doi, "seed": seed, "citers": citers}
 

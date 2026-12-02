@@ -49,14 +49,21 @@ def get_doi_to_article_id_map():
 
 
 def get_article_citations(article_id):
-    """Articles in our index that CITE the given article (cited-by list)."""
+    """Articles in our index that CITE the given article (cited-by list).
+
+    `ref_source` is 'openalex' when the link comes only from a reference list
+    openalex_refs.py took from OpenAlex, so the page can say so."""
     with get_conn() as conn:
         rows = conn.execute("""
-            SELECT a.* FROM articles a
+            SELECT a.*,
+                   (SELECT c.ref_source FROM citations c
+                    WHERE c.source_article_id = a.id AND c.target_article_id = ?
+                    ORDER BY c.ref_source IS NOT NULL LIMIT 1) AS ref_source
+            FROM articles a
             WHERE a.id IN (SELECT source_article_id FROM citations
                            WHERE target_article_id = ?)
             ORDER BY a.pub_date DESC
-        """, (article_id,)).fetchall()
+        """, (article_id, article_id)).fetchall()
         return [dict(r) for r in rows]
 
 
@@ -93,6 +100,7 @@ def get_article_all_references(article_id):
                 c.raw_reference,
                 c.ord,
                 c.match_method,
+                c.ref_source,
                 a.id        AS a_id,
                 a.title     AS a_title,
                 a.authors   AS a_authors,
@@ -127,6 +135,7 @@ def get_article_all_references(article_id):
                 "journal":  row["a_journal"],
                 "doi":      row["a_doi"],
                 "match_method": row["match_method"],
+                "ref_source": row["ref_source"],
             })
         else:
             raw = {}
@@ -143,6 +152,7 @@ def get_article_all_references(article_id):
                 "journal":      raw.get("journal-title") or raw.get("series-title") or "",
                 "doi":          raw.get("DOI") or row["target_doi"] or "",
                 "unstructured": raw.get("unstructured") or "",
+                "ref_source":   row["ref_source"],
             })
 
     return results
@@ -259,16 +269,19 @@ def upsert_citation(source_article_id, target_doi, target_article_id, raw_refere
         return cur.rowcount
 
 
-def delete_citations_for_article(source_article_id):
-    """Wipe all citation rows where this article is the source.
+def delete_citations_for_article(source_article_id, keep_openalex=False):
+    """Wipe citation rows where this article is the source.
 
     Called by cite_fetcher.py before re-inserting an article's references, so
-    re-runs don't accumulate stale rows alongside fresh ones."""
+    re-runs don't accumulate stale rows alongside fresh ones. With
+    keep_openalex=True the rows openalex_refs.py added (ref_source='openalex')
+    stay: cite_fetcher passes it when Crossref returns no list, so an empty
+    re-deposit doesn't erase the only references the article has."""
+    sql = "DELETE FROM citations WHERE source_article_id = ?"
+    if keep_openalex:
+        sql += " AND (ref_source IS NULL OR ref_source != 'openalex')"
     with get_conn() as conn:
-        conn.execute(
-            "DELETE FROM citations WHERE source_article_id = ?",
-            (source_article_id,),
-        )
+        conn.execute(sql, (source_article_id,))
         conn.commit()
 
 

@@ -180,7 +180,9 @@ def export_csv():
     if not doi and not (title and author):
         return jsonify({"error": "Give a doi, or a title and an author."}), 400
     _, citers = _pinakes_citers(doi, title, author)
-    first = {c["id"]: dict(c, found_via="Pinakes reference lists") for c in citers}
+    first = {c["id"]: dict(c, found_via="Pinakes reference lists (from OpenAlex)"
+                           if c.get("via_openalex") else "Pinakes reference lists")
+             for c in citers}
     if doi and request.args.get("openalex") == "1":
         oa = openalex_matches(doi, set(first))
         for d in oa.get("in_pinakes", []):
