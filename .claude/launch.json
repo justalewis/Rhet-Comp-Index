@@ -3,7 +3,7 @@
   "configurations": [
     {
       "name": "pinakes",
-      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeExecutable": "python",
       "runtimeArgs": [
         "app.py"
       ],
