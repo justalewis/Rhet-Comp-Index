@@ -37,6 +37,36 @@ from .core import get_conn
 log = logging.getLogger(__name__)
 
 
+# ── reprints ────────────────────────────────────────────────────────────────
+
+# Reprints whose Crossref cited-by count belongs to the original work. When an
+# original has no DOI, Crossref's reference matcher attaches citations of it to
+# the only DOI the work has, which can be a reprint indexed here. The three
+# stories that rank by outside attention (Origins' top sources, Inside/Outside,
+# Unread Canon) give these records no outside count. The records and their
+# stored counts stay as they are.
+#
+# After changing this list, clear the Datastories disk cache
+# (datastories_cache.clear_all()): Origins is cached until the data changes.
+REPRINT_DOIS = {
+    # RhetNet 3.6 (1996) reprint of John Perry Barlow, "A Declaration of the
+    # Independence of Cyberspace" (EFF, 1996). DOI registered 2021-11-03. The
+    # citing references name the EFF original and carry doi-asserted-by
+    # "crossref": about 500 citations by 2026-12.
+    "10.37514/rnt-j.1996.3.6.21": "Barlow, A Declaration of the Independence of Cyberspace (EFF, 1996)",
+}
+
+
+def _outside_count_sql():
+    """SQL for an article's Crossref cited-by count, 0 for a REPRINT_DOIS record.
+    Column references are bare, for queries on an unaliased articles table."""
+    if not REPRINT_DOIS:
+        return "COALESCE(crossref_cited_by_count, 0)"
+    dois = ", ".join("'" + d.lower().replace("'", "''") + "'" for d in sorted(REPRINT_DOIS))
+    return (f"(CASE WHEN lower(COALESCE(doi, '')) IN ({dois}) THEN 0 "
+            f"ELSE COALESCE(crossref_cited_by_count, 0) END)")
+
+
 # ── customization-layer helpers ────────────────────────────────────────────
 
 def _resolve_journal_filter(cluster=None, journals=None):
@@ -335,7 +365,8 @@ def ds_origins_frontiers(cluster=None, journals=None, year_from=None, year_to=No
             f"SELECT COUNT(*) FROM articles WHERE 1=1{where_extra}", fparams
         ).fetchone()[0]
         sources = [dict(r) for r in conn.execute(f"""
-            SELECT id, journal, title, authors, pub_date, crossref_cited_by_count
+            SELECT id, journal, title, authors, pub_date,
+                   {_outside_count_sql()} AS crossref_cited_by_count
               FROM articles
              WHERE COALESCE(internal_cited_by_count, 0) = 0{where_extra}
         """, fparams)]
@@ -1458,10 +1489,10 @@ def ds_inside_outside(cluster=None, journals=None,
         rows = [dict(r) for r in conn.execute(f"""
             SELECT id, title, authors, journal, pub_date,
                    COALESCE(internal_cited_by_count, 0) AS internal,
-                   COALESCE(crossref_cited_by_count, 0) AS global_count
+                   {_outside_count_sql()} AS global_count
               FROM articles
              WHERE (COALESCE(internal_cited_by_count, 0) > 0
-                OR COALESCE(crossref_cited_by_count, 0) > 0){extra}
+                OR {_outside_count_sql()} > 0){extra}
         """, fparams)]
 
     if not rows:
@@ -2782,9 +2813,9 @@ def ds_unread_canon(cluster=None, journals=None,
         rows = [dict(r) for r in conn.execute(f"""
             SELECT id, title, authors, journal, pub_date,
                    COALESCE(internal_cited_by_count, 0) AS internal,
-                   COALESCE(crossref_cited_by_count, 0) AS global_count
+                   {_outside_count_sql()} AS global_count
               FROM articles
-             WHERE COALESCE(crossref_cited_by_count, 0) >= 100
+             WHERE {_outside_count_sql()} >= 100
                AND COALESCE(internal_cited_by_count, 0) <= 2{extra}
         """, fparams)]
 
