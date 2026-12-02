@@ -65,27 +65,35 @@ def backfill_oa_status():
 
 
 def get_coverage_stats():
-    """Return per-journal citation coverage stats (how many articles have had
-    references fetched vs. total articles in the DB)."""
+    """Per-journal reference-list coverage: how many of each journal's
+    articles have a reference list in the index (from CrossRef, a scraped
+    galley, or OpenAlex) against its total.
+
+    `fetched_count` is the number with a list. It used to count articles whose
+    list had been *requested* (references_fetched_at), which put CCC at 100%
+    when its publisher returns an empty list for nearly every article; that
+    figure is kept as `attempted_count`."""
     with get_conn() as conn:
         rows = conn.execute("""
             SELECT
-                journal,
+                a.journal,
                 COUNT(*) AS article_count,
-                SUM(CASE WHEN references_fetched_at IS NOT NULL THEN 1 ELSE 0 END) AS fetched_count
-            FROM articles
-            GROUP BY journal
-            ORDER BY journal
+                SUM(CASE WHEN a.references_fetched_at IS NOT NULL THEN 1 ELSE 0 END) AS attempted_count,
+                SUM(EXISTS (SELECT 1 FROM citations c WHERE c.source_article_id = a.id)) AS with_refs
+            FROM articles a
+            GROUP BY a.journal
+            ORDER BY a.journal
         """).fetchall()
     result = []
     for r in rows:
-        fetched = r["fetched_count"] or 0
-        total   = r["article_count"] or 1
+        with_refs = r["with_refs"] or 0
+        total     = r["article_count"] or 1
         result.append({
-            "journal":      r["journal"],
-            "article_count": r["article_count"],
-            "fetched_count": fetched,
-            "coverage_pct":  round(100.0 * fetched / total, 1),
+            "journal":         r["journal"],
+            "article_count":   r["article_count"],
+            "fetched_count":   with_refs,
+            "attempted_count": r["attempted_count"] or 0,
+            "coverage_pct":    round(100.0 * with_refs / total, 1),
         })
     return sorted(result, key=lambda x: (-x["coverage_pct"], x["journal"]))
 

@@ -11,19 +11,40 @@ def test_get_coverage_stats_per_journal(seeded_db):
     rows = db.get_coverage_stats()
     by_j = {r["journal"]: r for r in rows}
     assert J_CROSSREF in by_j
-    # Seed marks 5 articles in J_CROSSREF as having references_fetched_at set.
     cs = by_j[J_CROSSREF]
-    assert cs["fetched_count"] == 5
+    # Coverage counts articles that actually have a reference list...
+    with db.get_conn() as conn:
+        with_refs = conn.execute(
+            "SELECT COUNT(DISTINCT c.source_article_id) FROM citations c "
+            "JOIN articles a ON a.id = c.source_article_id WHERE a.journal = ?",
+            (J_CROSSREF,)).fetchone()[0]
+    assert with_refs > 0
+    assert cs["fetched_count"] == with_refs
     assert cs["article_count"] == 13
-    assert cs["coverage_pct"] == round(100.0 * 5 / 13, 1)
+    assert cs["coverage_pct"] == round(100.0 * with_refs / 13, 1)
+    # ...not articles whose list was merely requested (the seed stamps 5).
+    assert cs["attempted_count"] == 5
 
 
-def test_get_coverage_stats_other_journals_zero(seeded_db):
-    rows = db.get_coverage_stats()
-    by_j = {r["journal"]: r for r in rows}
-    for jname in (J_RSS, J_SCRAPE, J_MANUAL):
-        assert by_j[jname]["fetched_count"] == 0
-        assert by_j[jname]["coverage_pct"] == 0.0
+def test_requested_but_empty_lists_do_not_count_as_coverage(seeded_db):
+    # A journal whose lists were all requested and all came back empty.
+    with db.get_conn() as conn:
+        conn.execute("INSERT INTO articles (url, title, pub_date, journal, source, references_fetched_at) "
+                     "VALUES ('https://example.org/x', 'X', '2020-01-01', 'Empty Deposits', 'crossref', "
+                     "'2026-01-01')")
+        conn.commit()
+    cs = {r["journal"]: r for r in db.get_coverage_stats()}["Empty Deposits"]
+    assert cs["attempted_count"] == 1
+    assert cs["fetched_count"] == 0 and cs["coverage_pct"] == 0.0
+
+
+def test_get_coverage_stats_counts_every_journal_from_the_citations_table(seeded_db):
+    with db.get_conn() as conn:
+        expected = dict(conn.execute(
+            "SELECT a.journal, COUNT(DISTINCT c.source_article_id) FROM citations c "
+            "JOIN articles a ON a.id = c.source_article_id GROUP BY a.journal"))
+    for r in db.get_coverage_stats():
+        assert r["fetched_count"] == expected.get(r["journal"], 0)
 
 
 def test_get_coverage_stats_sorts_by_coverage_desc(seeded_db):

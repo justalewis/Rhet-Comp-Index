@@ -354,7 +354,9 @@ def ds_origins_frontiers(cluster=None, journals=None, year_from=None, year_to=No
     """Sources (in-degree 0) and sinks (out-degree 0) of the citation graph.
 
     Sinks are subcategorized into true (old, references known), frontier
-    (recent), data-gap (references never fetched).
+    (recent), data-gap (no reference list in the index). A data gap used to
+    mean references never requested, which counted articles whose request
+    came back empty (most NCTE articles before 2018) as true sinks.
     """
     fclause, fparams = _filter_articles_clause(
         cluster=cluster, journals=journals, year_from=year_from, year_to=year_to,
@@ -372,7 +374,9 @@ def ds_origins_frontiers(cluster=None, journals=None, year_from=None, year_to=No
         """, fparams)]
         sinks_all = [dict(r) for r in conn.execute(f"""
             SELECT id, journal, title, authors, pub_date, references_fetched_at,
-                   internal_cited_by_count
+                   internal_cited_by_count,
+                   EXISTS (SELECT 1 FROM citations c
+                            WHERE c.source_article_id = articles.id) AS has_refs
               FROM articles
              WHERE COALESCE(internal_cites_count, 0) = 0{where_extra}
         """, fparams)]
@@ -384,7 +388,7 @@ def ds_origins_frontiers(cluster=None, journals=None, year_from=None, year_to=No
     sink_true, sink_frontier, sink_data_gap = [], [], []
     for a in sinks_all:
         yr = _year_of(a.get("pub_date"))
-        if not a.get("references_fetched_at"):
+        if not a.pop("has_refs"):
             a["sink_category"] = "data-gap"
             sink_data_gap.append(a)
         elif yr is not None and yr >= _FRONTIER_CUTOFF_YEAR:

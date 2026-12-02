@@ -939,8 +939,8 @@ Two more steps run before reference matching. `ref_refresh.py` (step 13)
 re-harvests articles whose Crossref record changed after Pinakes harvested
 them, which picks up reference lists a publisher deposits late. Before
 December 2026 it ran only by hand (`Refresh-References.ps1`).
-`openalex_refs.py` (step 16) gives articles in ten journals whose publishers
-deposit no reference lists the lists OpenAlex compiles for them: RTE,
+`openalex_refs.py` (step 16) gives articles in ten journals that have no
+publisher-deposited reference list the lists OpenAlex compiles for them: RTE,
 Writing Center Journal, Peitho, Poroi, Res Rhetorica, Rhetoric of Health and
 Medicine, Journal of Academic Writing, Prompt, Writing and Pedagogy and
 Community Literacy Journal. The list is `OPENALEX_REF_JOURNALS` in that file.

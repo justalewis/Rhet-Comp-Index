@@ -1,5 +1,5 @@
 """
-openalex_refs.py — reference lists from OpenAlex, for journals whose publishers
+openalex_refs.py — reference lists from OpenAlex, for articles whose publishers
 deposit none.
 
 Crossref has no reference lists for many of the journals Pinakes indexes, so

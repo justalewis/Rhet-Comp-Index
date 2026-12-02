@@ -90,7 +90,7 @@ async function loadBibcoupling() {
     const minVal = parseInt(document.getElementById('bibcoup-min-slider').value);
     let hint = 'No bibliographic coupling pairs meet the current threshold.';
     if (minVal > 1) {
-      hint += ` Try lowering the minimum shared references \u2014 articles need reference lists deposited with CrossRef to appear here.`;
+      hint += ` Try lowering the minimum shared references \u2014 articles need a reference list in the index to appear here.`;
     }
     container.innerHTML = '<p class="explore-hint">' + hint + '</p>';
     return;

@@ -43,7 +43,7 @@ async function loadCitations() {
   }
 
   if (!data || data.length === 0) {
-    container.innerHTML = '<p class="explore-hint">No citation data yet. Reference lists are still being fetched from CrossRef.</p>';
+    container.innerHTML = '<p class="explore-hint">No article in this selection is cited by another indexed article.</p>';
     return;
   }
 
