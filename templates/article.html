@@ -390,9 +390,9 @@
 
       {% if journal_coverage %}
         {% if journal_coverage.coverage_pct == 0 and journal_coverage.fetched_count == 0 %}
-        <p class="citation-coverage-note">Citation data is not available for <em>{{ article.journal }}</em>. This journal's publisher does not deposit reference lists with CrossRef.</p>
+        <p class="citation-coverage-note">No reference lists for <em>{{ article.journal }}</em> are in the index, so its articles cite nothing here. Other indexed articles can still cite them.</p>
         {% elif journal_coverage.coverage_pct < 50 %}
-        <p class="citation-coverage-note">Citation coverage for <em>{{ article.journal }}</em> is partial: {{ journal_coverage.coverage_pct }}% of articles have reference data available from CrossRef.</p>
+        <p class="citation-coverage-note">Citation coverage for <em>{{ article.journal }}</em> is partial: {{ journal_coverage.coverage_pct }}% of its articles have a reference list in the index.</p>
         {% endif %}
       {% endif %}
     </div><!-- /citation-context -->

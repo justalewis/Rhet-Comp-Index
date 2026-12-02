@@ -437,22 +437,25 @@ def get_citation_network(min_citations=5, journals=None,
 
 def get_citation_trends(journal=None, year_from=None, year_to=None):
     """
-    Return per-year citation behaviour for articles whose references have been fetched.
+    Return per-year citation behaviour for articles that have a reference list.
 
     For each year (≥ 1990, ≥ 2 articles processed) returns:
       year            — 4-digit string
       avg_cites       — average internal_cites_count (refs pointing inside the index)
-      article_count   — articles with references_fetched_at IS NOT NULL
+      article_count   — articles with at least one row in citations
       total_cites     — raw sum of internal_cites_count for that year
 
-    Filters to references_fetched_at IS NOT NULL so unfetched articles
-    (internal_cites_count = 0) don't artificially suppress the averages.
+    Counts only articles with a reference list in the index, so articles
+    without one (internal_cites_count = 0) don't suppress the averages. This
+    used to test references_fetched_at, which is also set when CrossRef
+    returns an empty list, so thousands of CCC and College English articles
+    entered the average as zeros.
     Optional journal filter narrows to a single journal.
     """
     where  = [
         "pub_date IS NOT NULL",
         "SUBSTR(pub_date,1,4) >= '1990'",
-        "references_fetched_at IS NOT NULL",
+        "EXISTS (SELECT 1 FROM citations c WHERE c.source_article_id = articles.id)",
     ]
     params = []
 

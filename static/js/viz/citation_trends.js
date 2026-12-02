@@ -41,7 +41,7 @@ async function loadCitTrends() {
 
   if (!rows || rows.length === 0) {
     noteEl.textContent =
-      'No citation data yet. Reference lists are still being fetched from CrossRef.';
+      'No citation data for this selection. None of its articles has a reference list in the index.';
     if (citTrendsChart) { citTrendsChart.destroy(); citTrendsChart = null; }
     return;
   }
