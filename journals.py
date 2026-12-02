@@ -131,6 +131,17 @@ CROSSREF_SELECTORS = {
     },
 }
 
+# ISSN-selected journals whose ISSN also turns up on another journal's records,
+# with the DOI shape their own articles have. A DOI that doesn't fit is skipped.
+# IEEE's March 2025 re-deposit of Transactions on Dependable and Secure Computing
+# vol. 2 no. 2 (10.1109/tdsc.2005.*) carries TPC's print ISSN, so issn:0361-1434
+# returns those eight articles; TPC's own are 10.1109/tpc.* and, before 2000,
+# 10.1109/47.* (all 3,262 of them as of 2026-12). deep_refresh's audit will show
+# TPC 8 short of Crossref's count for as long as IEEE leaves the deposit as it is.
+ISSN_DOI_PATTERNS = {
+    "0361-1434": r"10\.1109/(tpc|47)\..+",
+}
+
 import re as _re  # noqa: E402  (also imported below for slugs; needed here by crossref_doi_ok)
 
 
@@ -148,12 +159,14 @@ def crossref_query_params(issn):
 
 
 def crossref_doi_ok(issn, doi):
-    """False if `doi` isn't one of this journal's. Always True for ISSN-filtered
-    journals, where CrossRef has already done the selecting."""
+    """False if `doi` isn't one of this journal's. For ISSN-filtered journals
+    CrossRef has done the selecting, so this is True unless ISSN_DOI_PATTERNS
+    names the DOI shape the journal's articles have."""
     sel = CROSSREF_SELECTORS.get(issn)
-    if not sel:
-        return True
     d = (doi or "").lower()
+    if not sel:
+        pattern = ISSN_DOI_PATTERNS.get(issn)
+        return pattern is None or _re.fullmatch(pattern, d) is not None
     if "doi_pattern" in sel and not _re.fullmatch(sel["doi_pattern"], d):
         return False
     return d.startswith(sel["doi_prefix"]) and d not in sel.get("exclude_dois", ())

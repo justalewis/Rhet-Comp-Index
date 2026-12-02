@@ -11,6 +11,24 @@ def test_issn_journals_keep_plain_issn_filter():
     assert crossref_doi_ok("1554-8244", "10.37514/anything")
 
 
+def test_tpc_issn_refuses_tdsc_records():
+    # IEEE's 2025 re-deposit of TDSC 2(2) carries TPC's print ISSN.
+    tpc = "0361-1434"
+    assert crossref_query_params(tpc) == {"filter": f"issn:{tpc},type:journal-article"}
+    assert not crossref_doi_ok(tpc, "10.1109/tdsc.2005.26")
+    assert not crossref_doi_ok(tpc, "10.1109/TDSC.2005.15")
+    assert crossref_doi_ok(tpc, "10.1109/TPC.2014.2312452")
+    assert crossref_doi_ok(tpc, "10.1109/47.867941")
+    assert not crossref_doi_ok(tpc, "")
+    assert journals.ISSN_TO_NAME[tpc] == "IEEE Transactions on Professional Communication"
+
+
+def test_doi_patterns_only_name_issn_selected_journals():
+    for issn in journals.ISSN_DOI_PATTERNS:
+        assert issn in journals.ISSN_TO_NAME
+        assert issn not in journals.CROSSREF_SELECTORS
+
+
 def test_rlee_selected_by_prefix_and_title():
     p = crossref_query_params(RLEE)
     assert p["filter"] == "prefix:10.37514,type:journal-article"
