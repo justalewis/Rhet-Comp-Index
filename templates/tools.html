@@ -37,6 +37,8 @@
        'The global directed citation network: articles as nodes, citations as edges, filterable by journal and year.'),
       ('ic-most-cited', '/most-cited', 'Most Cited',
        'Articles ranked by how often they are cited within the index, filterable by journal, topic, and decade.'),
+      ('ic-citations', '/cited-by', 'Who Cites This?',
+       "Every indexed article whose reference list cites a work you name by DOI, or by title and author, with OpenAlex's additions and a CSV of the network one step out."),
       ('ic-cite-trends', '/explore#citation-trends', 'Citation Trends',
        'Average citations per article by publication year: how citation density changes over time.'),
       ('ic-journal-flow', '/explore#journal-flow', 'Journal Citation Flow',
@@ -91,7 +93,7 @@
 
 <div class="page-head">
   <h1>All tools</h1>
-  <p class="lede">Each of these twenty tools asks a different question of the same corpus: {{ '{:,}'.format(total_count) ~ ' articles' if total_count else 'every article' }} across the journals in the capsa.</p>
+  <p class="lede">Each of these twenty-one tools asks a different question of the same corpus: {{ '{:,}'.format(total_count) ~ ' articles' if total_count else 'every article' }} across the journals in the capsa.</p>
 </div>
 
 {% for s in sections %}
