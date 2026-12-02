@@ -298,6 +298,7 @@ def create_app() -> Flask:
     from blueprints.articles     import bp as articles_bp
     from blueprints.authors      import bp as authors_bp
     from blueprints.citations    import bp as citations_bp
+    from blueprints.cited_by     import bp as cited_by_bp
     from blueprints.stats        import bp as stats_bp
     from blueprints.books        import bp as books_bp
     from blueprints.institutions import bp as institutions_bp
@@ -313,6 +314,9 @@ def create_app() -> Flask:
     flask_app.register_blueprint(articles_bp)
     flask_app.register_blueprint(authors_bp)
     flask_app.register_blueprint(citations_bp)
+    # "Who cites this?" for works in or out of the index, entered from
+    # every article page's reference list; see blueprints/cited_by.py.
+    flask_app.register_blueprint(cited_by_bp)
     flask_app.register_blueprint(stats_bp)
     flask_app.register_blueprint(books_bp)
     flask_app.register_blueprint(institutions_bp)

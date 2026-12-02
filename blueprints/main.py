@@ -40,6 +40,7 @@ Disallow: /export
 Disallow: /fetch
 Disallow: /datastories
 Disallow: /citations
+Disallow: /cited-by
 Disallow: /design/
 Disallow: /feed
 Disallow: /*?seed=

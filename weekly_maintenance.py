@@ -12,6 +12,11 @@ Orchestrates all data-fetching and enrichment scripts in the correct order:
                                      e.g. a references backfill to existing DOIs)
   5. OpenAlex enrichment            (abstracts, OA status, affiliations)
   6. LiCS reference scrape          (HTML galley references)
+ 14. Reference matching             (link references by DOI, then DOI-less
+                                     articles by title and author; after every
+                                     step that rewrites reference rows)
+ 15. Replacement-character repair   (restore characters Crossref deposits lost,
+                                     from the publisher's page)
   7. Retag + FTS rebuild            (apply tagger rules, rebuild search index)
   8. OA status backfill             (tag gold-OA journal articles)
 
@@ -20,7 +25,7 @@ block the rest. Logs to stdout (captured by cron to /tmp/weekly.log).
 
 Usage:
     python weekly_maintenance.py          # run full pipeline
-    python weekly_maintenance.py --step N # run only step N (1-13)
+    python weekly_maintenance.py --step N # run only step N (1-15)
 """
 
 import argparse
@@ -101,6 +106,25 @@ def step_6_lics_refs():
     from scrape_lics_refs import run
     run(article_id=None, dry_run=False)
     log.info("LiCS reference scrape complete.")
+
+
+def step_14_ref_matching():
+    """Link stored references to articles in the index: by DOI first (which
+    also catches articles that arrived after their citers were harvested),
+    then DOI-less articles by title and author. Runs after steps 4, 13 and 6
+    because those rewrite reference rows and drop the links made here."""
+    from ref_matcher import run
+    stats = run(apply=True)
+    log.info("Reference matching complete: %s", stats)
+
+
+def step_15_replacement_chars():
+    """Restore characters that publishers' Crossref deposits replaced with
+    U+FFFD, from the publisher's own page. Only rows that still hold U+FFFD
+    are touched, so after the first run this is a few new articles a week."""
+    from repair_replacement_chars import run
+    summary = run(apply=True)
+    log.info("Replacement-character repair complete: %s", summary)
 
 
 def step_7_retag():
@@ -185,6 +209,8 @@ STEPS = [
     (13, "Reference refresh (re-deposits)", step_13_ref_refresh),
     (5, "OpenAlex enrichment",            step_5_openalex),
     (6, "LiCS reference scrape",          step_6_lics_refs),
+    (14, "Reference matching (DOI, title)", step_14_ref_matching),
+    (15, "Replacement-character repair",  step_15_replacement_chars),
     (7, "Retag + FTS rebuild",            step_7_retag),
     (8, "OA status backfill",             step_8_oa_backfill),
     (9, "OpenAlex citation counts",       step_9_openalex_citations),
@@ -243,7 +269,7 @@ def run_pipeline(only_step=None, steps=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Weekly data maintenance pipeline for Pinakes.")
     parser.add_argument("--step", type=int, default=None,
-                        help="Run only step N (1-13). Omit to run all steps.")
+                        help="Run only step N (1-15). Omit to run all steps.")
     args = parser.parse_args()
 
     sys.exit(run_pipeline(only_step=args.step))

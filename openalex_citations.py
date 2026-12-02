@@ -91,10 +91,21 @@ def _ensure_log_table(conn):
 
 # ── HTTP helpers ─────────────────────────────────────────────────────────────
 
+def _keyed(url):
+    """`url` with the OpenAlex API key appended when OPENALEX_API_KEY is set.
+    Used only for the request itself; log lines keep the bare URL so the key
+    never reaches a log file."""
+    from openalex_client import api_key
+    key = api_key()
+    if not key:
+        return url
+    return url + ("&" if "?" in url else "?") + "api_key=" + key
+
+
 def _get_json(url, timeout=20):
     """Fetch JSON with polite headers. Returns (data, status) or (None, status)."""
     req = urllib.request.Request(
-        url,
+        _keyed(url),
         headers={
             "User-Agent": f"RhetCompIndex/1.0 (mailto:{CONTACT_EMAIL})",
             "Accept": "application/json",

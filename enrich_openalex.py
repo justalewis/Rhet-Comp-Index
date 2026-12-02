@@ -52,13 +52,24 @@ BATCH_SIZE     = 50
 
 # ── Helpers ────────────────────────────────────────────────────────────────────
 
+def _keyed(url):
+    """`url` with the OpenAlex API key appended when OPENALEX_API_KEY is set.
+    Used only for the request itself; log lines keep the bare URL so the key
+    never reaches a log file."""
+    from openalex_client import api_key
+    key = api_key()
+    if not key:
+        return url
+    return url + ("&" if "?" in url else "?") + "api_key=" + key
+
+
 def _get_json(url, timeout=15):
     """
     Fetch JSON from a URL with polite headers.
     Returns (data_dict, http_status) or (None, status) on error.
     """
     req = urllib.request.Request(
-        url,
+        _keyed(url),
         headers={
             "User-Agent": f"RhetCompIndex/1.0 (mailto:{CONTACT_EMAIL})",
             "Accept": "application/json",

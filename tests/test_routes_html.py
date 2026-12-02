@@ -217,8 +217,11 @@ def test_route_count_matches_expected(client):
     #  +  3  usage form (2026-10-16): GET/POST /tell-us (one rule), plus the
     #        token-gated GET /api/admin/usage/responses and
     #        POST /api/admin/usage/responses/<id>/delete.
-    assert len(rules) == 169, (
-        f"Expected 169 routes, got {len(rules)}. "
+    #  +  4  who-cites-this lookup (2026-12-01): GET /cited-by,
+    #        GET /api/cited-by, GET /api/cited-by/openalex,
+    #        GET /cited-by/export.csv. Disallow: /cited-by in robots.txt.
+    assert len(rules) == 173, (
+        f"Expected 173 routes, got {len(rules)}. "
         "If you intentionally added/removed a route, update this test."
     )
 

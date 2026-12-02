@@ -253,7 +253,10 @@
         <div class="citation-title">
           <a href="/article/{{ r.id }}">{{ r.title | truncate(80, true, '…') }}</a>
         </div>
-        <div class="citation-journal">{{ r.journal }}</div>
+        <div class="citation-journal">
+          {{- r.journal }}
+          {%- if r.match_method == 'title' %} &middot; <span class="citedby-flag" title="This reference has no DOI. Pinakes linked it by title and author.">linked by title</span>{% endif %}
+        </div>
       </li>
     {%- endmacro %}
 
@@ -279,6 +282,13 @@
           &ensp;<a href="https://doi.org/{{ r.doi }}" target="_blank" rel="noopener" class="ext-doi-link" title="View on doi.org">&#8599;</a>
           {%- endif %}
         </div>
+        {%- set n_here = (ref_counts or {}).get(r.doi | lower, 0) if r.doi else 0 %}
+        {%- if r.doi %}
+        <a class="citedby-link" rel="nofollow" href="/cited-by?doi={{ r.doi | urlencode }}">
+          {%- if n_here > 1 %}Cited by {{ n_here }} articles here &rarr;{% else %}Who else cites this? &rarr;{% endif %}</a>
+        {%- elif r.title and r.authors %}
+        <a class="citedby-link" rel="nofollow" href="/cited-by?title={{ r.title | urlencode }}&amp;author={{ (r.authors.split()[0] | replace(',', '') | replace('.', '')) | urlencode }}">Who else cites this? &rarr;</a>
+        {%- endif %}
       </li>
     {%- endmacro %}
 
@@ -311,6 +321,15 @@
           {% endif %}
           {% else %}
           <p class="citation-empty">No articles in this index cite this work.</p>
+          {% endif %}
+          {% if article.doi and article.doi.startswith('10.') %}
+          <details class="citation-overflow openalex-check">
+            <summary>Check OpenAlex for citers Pinakes doesn't have &rarr;</summary>
+            <div data-doi="{{ article.doi | lower }}">
+              <p class="citation-pending">Checking OpenAlex&hellip;</p>
+            </div>
+          </details>
+          <a class="citedby-link" rel="nofollow" href="/cited-by?doi={{ article.doi | urlencode }}">Full lookup and network export &rarr;</a>
           {% endif %}
         </div>
 
@@ -409,4 +428,5 @@
 
 {% block body_scripts %}
 <script src="/static/js/tag-feedback.js?v={{ version }}" defer></script>
+<script src="/static/js/cited-by.js?v={{ version }}" defer></script>
 {% endblock %}
