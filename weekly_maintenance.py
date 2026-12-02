@@ -11,6 +11,9 @@ Orchestrates all data-fetching and enrichment scripts in the correct order:
  13. Reference refresh              (re-harvest articles CrossRef re-deposited since harvest,
                                      e.g. a references backfill to existing DOIs)
   5. OpenAlex enrichment            (abstracts, OA status, affiliations)
+ 16. OpenAlex references            (reference lists from OpenAlex for the few
+                                     journals whose publishers deposit none and
+                                     whose OpenAlex lists are full enough)
   6. LiCS reference scrape          (HTML galley references)
  14. Reference matching             (link references by DOI, then DOI-less
                                      articles by title and author; after every
@@ -25,7 +28,7 @@ block the rest. Logs to stdout (captured by cron to /tmp/weekly.log).
 
 Usage:
     python weekly_maintenance.py          # run full pipeline
-    python weekly_maintenance.py --step N # run only step N (1-15)
+    python weekly_maintenance.py --step N # run only step N (1-16)
 """
 
 import argparse
@@ -101,6 +104,16 @@ def step_5_openalex():
     return summary
 
 
+def step_16_openalex_refs():
+    """Add OpenAlex's reference lists for articles in the allowlisted
+    journals that have no publisher list (openalex_refs.OPENALEX_REF_JOURNALS),
+    and drop them wherever a publisher list has since arrived. Runs after step 5,
+    which gives new articles their OpenAlex IDs, and before step 14."""
+    from openalex_refs import run
+    stats = run(apply=True)
+    log.info("OpenAlex references complete: %s", stats)
+
+
 def step_6_lics_refs():
     """Scrape reference lists from LiCS HTML galleys."""
     from scrape_lics_refs import run
@@ -111,8 +124,8 @@ def step_6_lics_refs():
 def step_14_ref_matching():
     """Link stored references to articles in the index: by DOI first (which
     also catches articles that arrived after their citers were harvested),
-    then DOI-less articles by title and author. Runs after steps 4, 13 and 6
-    because those rewrite reference rows and drop the links made here."""
+    then DOI-less articles by title and author. Runs after steps 4, 13, 16 and
+    6 because those rewrite reference rows and drop the links made here."""
     from ref_matcher import run
     stats = run(apply=True)
     log.info("Reference matching complete: %s", stats)
@@ -208,6 +221,7 @@ STEPS = [
     (4, "Citation harvester",             step_4_citations),
     (13, "Reference refresh (re-deposits)", step_13_ref_refresh),
     (5, "OpenAlex enrichment",            step_5_openalex),
+    (16, "OpenAlex references (allowlisted journals)", step_16_openalex_refs),
     (6, "LiCS reference scrape",          step_6_lics_refs),
     (14, "Reference matching (DOI, title)", step_14_ref_matching),
     (15, "Replacement-character repair",  step_15_replacement_chars),
@@ -269,7 +283,7 @@ def run_pipeline(only_step=None, steps=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Weekly data maintenance pipeline for Pinakes.")
     parser.add_argument("--step", type=int, default=None,
-                        help="Run only step N (1-15). Omit to run all steps.")
+                        help="Run only step N (1-16). Omit to run all steps.")
     args = parser.parse_args()
 
     sys.exit(run_pipeline(only_step=args.step))

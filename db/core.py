@@ -815,6 +815,26 @@ def _migrate_v16_to_v17(conn):
         )
 
 
+def _migrate_v18_to_v19(conn):
+    """Record where each reference row came from (v18 → v19).
+
+    `citations.ref_source` is NULL for rows from the publisher's own reference
+    list (Crossref deposits, and the lists Pinakes scrapes from journal sites)
+    and 'openalex' for rows openalex_refs.py takes from OpenAlex, for articles
+    in a few journals whose publishers deposit no list. A publisher list
+    always wins: openalex_refs.py skips any article that has one and removes
+    its OpenAlex rows, and cite_fetcher drops them when Crossref returns a
+    list. Idempotent via PRAGMA inspection.
+    """
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(citations)").fetchall()}
+    if "ref_source" not in cols:
+        conn.execute("ALTER TABLE citations ADD COLUMN ref_source TEXT")
+    conn.execute(
+        "CREATE INDEX IF NOT EXISTS idx_citations_ref_source "
+        "ON citations(ref_source) WHERE ref_source IS NOT NULL"
+    )
+
+
 def _migrate_v17_to_v18(conn):
     """Record how each in-index citation link was made (v17 → v18).
 
@@ -897,6 +917,9 @@ def init_db():
 
         # Always run v18 migration — idempotent via PRAGMA inspection.
         _migrate_v17_to_v18(conn)
+
+        # Always run v19 migration — idempotent via PRAGMA inspection.
+        _migrate_v18_to_v19(conn)
 
         conn.commit()
 

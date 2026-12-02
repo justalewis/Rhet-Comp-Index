@@ -712,6 +712,39 @@ rollback, to `--report-dir`. Characters it cannot settle
 from the page or from punctuation rules (usually accented letters in French
 or Spanish titles) are left as they are and listed in the report.
 
+### OpenAlex reference lists and the reference refresh
+
+Two more steps run before reference matching. `ref_refresh.py` (step 13)
+re-harvests articles whose Crossref record changed after Pinakes harvested
+them, which picks up reference lists a publisher deposits late. Before
+December 2026 it ran only by hand (`Refresh-References.ps1`).
+`openalex_refs.py` (step 16) gives articles in ten journals whose publishers
+deposit no reference lists the lists OpenAlex compiles for them: RTE,
+Writing Center Journal, Peitho, Poroi, Res Rhetorica, Rhetoric of Health and
+Medicine, Journal of Academic Writing, Prompt, Writing and Pedagogy and
+Community Literacy Journal. The list is `OPENALEX_REF_JOURNALS` in that file.
+Those rows are marked `ref_source = 'openalex'` in `citations`. A
+publisher's list replaces them as soon as one arrives.
+
+Step 16 needs `OPENALEX_API_KEY` (see above). Its first run fetches
+metadata for every work those articles cite and takes ten minutes or more.
+After that the metadata comes from `openalex_cache.db`, kept for 90 days,
+and a run takes a minute or two. To run it now, in the same window as the
+commands above, after the backup and with `DB_PATH` set:
+
+```powershell
+C:\Pinakes\venv\Scripts\python.exe openalex_refs.py            # dry run: what would change
+C:\Pinakes\venv\Scripts\python.exe openalex_refs.py --apply
+Restart-Service Pinakes -Force
+```
+
+To take every OpenAlex row out again (step 16 adds them back on its next run
+unless it is dropped from the maintenance list):
+
+```powershell
+C:\Pinakes\venv\Scripts\python.exe openalex_refs.py --remove-all
+```
+
 ## Reference
 
 ### The scripts

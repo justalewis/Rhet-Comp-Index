@@ -238,7 +238,7 @@
 
     <!-- ── Citation Context ──────────────────────────────────────── -->
 
-    {%- macro cite_item(r) %}
+    {%- macro cite_item(r, show_source=True) %}
       {%- set year = r.pub_date[:4] if r.pub_date else '' %}
       {%- set raw_authors = r.authors or '' %}
       {%- set first = raw_authors.split(';')[0].strip() if raw_authors else '' %}
@@ -256,6 +256,7 @@
         <div class="citation-journal">
           {{- r.journal }}
           {%- if r.match_method == 'title' %} &middot; <span class="citedby-flag" title="This reference has no DOI. Pinakes linked it by title and author.">linked by title</span>{% endif %}
+          {%- if show_source and r.ref_source == 'openalex' %} &middot; <span class="citedby-flag" title="The citing article's publisher deposits no reference list. This link comes from the list OpenAlex compiled for it.">via OpenAlex</span>{% endif %}
         </div>
       </li>
     {%- endmacro %}
@@ -295,7 +296,7 @@
     <div class="citation-context">
       <h3 class="detail-section-head">Citation context</h3>
 
-      {% if not article.references_fetched_at %}
+      {% if not article.references_fetched_at and not all_refs and not cited_by %}
       <p class="citation-pending">Citation data not yet available for this article.</p>
 
       {% else %}
@@ -342,10 +343,14 @@
             <span class="citation-subcount">&middot; {{ in_index_count }} in this index</span>
             {%- endif %}
           </h4>
+          {%- set oa_list = all_refs and (all_refs | selectattr('ref_source', 'equalto', 'openalex') | list | length) == (all_refs | length) %}
+          {%- if oa_list %}
+          <p class="citedby-note">The publisher deposits no reference list for this article, so this one comes from <a href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex</a>. It includes only the works OpenAlex could identify, so it can be shorter than the article's own.</p>
+          {%- endif %}
           {% if all_refs %}
           <ol class="citation-list citation-list--bibliography">
             {% for r in all_refs[:5] %}
-              {% if r.in_index %}{{ cite_item(r) }}{% else %}{{ cite_item_out(r) }}{% endif %}
+              {% if r.in_index %}{{ cite_item(r, not oa_list) }}{% else %}{{ cite_item_out(r) }}{% endif %}
             {% endfor %}
           </ol>
           {% if all_refs | length > 5 %}
@@ -353,7 +358,7 @@
             <summary>Show all {{ all_refs | length }} &rarr;</summary>
             <ol class="citation-list citation-list--bibliography" start="6">
               {% for r in all_refs[5:] %}
-                {% if r.in_index %}{{ cite_item(r) }}{% else %}{{ cite_item_out(r) }}{% endif %}
+                {% if r.in_index %}{{ cite_item(r, not oa_list) }}{% else %}{{ cite_item_out(r) }}{% endif %}
               {% endfor %}
             </ol>
           </details>

@@ -182,8 +182,10 @@ def run_backup_now():
 def _run_maintenance_in_background():
     """Background-thread target for /api/admin/run-maintenance. Runs the
     enrichment half of weekly_maintenance (the cron's daily /fetch already
-    covers article ingest, steps 1-3): citation harvesting, OpenAlex
-    enrichment, LiCS reference scrape, retag + FTS rebuild, OA backfill,
+    covers article ingest, steps 1-3): citation harvesting, the reference
+    refresh (step 13: lists Crossref received after Pinakes harvested the
+    article), OpenAlex enrichment, OpenAlex reference lists for the
+    allowlisted journals (step 16), LiCS reference scrape, retag + FTS rebuild, OA backfill,
     OpenAlex citation counts, the book harvest (step 12), reference matching
     (step 14: DOI, then title and author) and the replacement-character
     repair (step 15). cite_fetcher and ref_matcher resync the denormalized
@@ -203,7 +205,7 @@ def _run_maintenance_in_background():
         return
     try:
         from weekly_maintenance import run_pipeline
-        rc = run_pipeline(steps=(4, 5, 6, 14, 15, 7, 8, 9, 12))
+        rc = run_pipeline(steps=(4, 13, 5, 16, 6, 14, 15, 7, 8, 9, 12))
         log.info("Maintenance pipeline finished (exit status %s).", rc)
     except Exception:  # noqa: BLE001
         log.exception("Maintenance pipeline raised unhandled exception")

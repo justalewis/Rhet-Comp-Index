@@ -18,6 +18,7 @@
     <span class="citation-journal">
       {{ r.journal }}
       {%- if r.linked_by == 'title' %} &middot; <span class="citedby-flag" title="This reference has no DOI. Pinakes linked it by title and author.">linked by title</span>{% endif %}
+      {%- if r.via_openalex %} &middot; <span class="citedby-flag" title="This article's publisher deposits no reference list. The citation comes from the list OpenAlex compiled for it.">via OpenAlex</span>{% endif %}
     </span>
     {%- if r.reference %}
     <span class="citedby-ref">{{ r.reference | truncate(220, true, '…') }}</span>
@@ -106,7 +107,7 @@
       <summary class="methodology-summary">How this works</summary>
       <div class="methodology-body">
       <h4 class="methodology-heading">Pinakes's reference lists</h4>
-      <p>Pinakes keeps the full reference list for every article whose publisher deposits one with <a href="https://www.crossref.org/" target="_blank" rel="noopener">Crossref</a>, plus the lists it scrapes from a few journals. That includes references to works outside the index. A DOI search finds every stored reference carrying that DOI. A title search finds every stored reference whose text contains both the title and the author's name, which is how works without DOIs are found. Some links are marked <em>linked by title</em>: the reference has no DOI, and Pinakes matched it to an article in a journal without DOIs by title, year, and author.</p>
+      <p>Pinakes keeps the full reference list for every article whose publisher deposits one with <a href="https://www.crossref.org/" target="_blank" rel="noopener">Crossref</a>, plus the lists it scrapes from a few journals. For ten journals whose publishers deposit none, it uses the lists OpenAlex compiles, and citers found through those lists are marked <em>via OpenAlex</em>. That includes references to works outside the index. A DOI search finds every stored reference carrying that DOI. A title search finds every stored reference whose text contains both the title and the author's name, which is how works without DOIs are found. Some links are marked <em>linked by title</em>: the reference has no DOI, and Pinakes matched it to an article in a journal without DOIs by title, year, and author.</p>
       <h4 class="methodology-heading">OpenAlex</h4>
       <p><a href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex</a> builds its own citation data from Crossref and from the articles themselves, so it often finds citers whose publishers never deposited references. Its citers count here when they are Pinakes articles: the DOI is in the index, or, for journals without DOIs, the title matches exactly and the year is within one. Everything else is counted and linked, not listed. OpenAlex results are cached for a week.</p>
       <h4 class="methodology-heading">What's missing</h4>

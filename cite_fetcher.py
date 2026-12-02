@@ -149,8 +149,10 @@ def _process_article(article: dict, doi_map: dict) -> tuple[int, int]:
 
     # Wipe stale rows before inserting the fresh list. Safe even when the
     # rebuild produces an empty reference list — clearing leaves the article
-    # with zero rows, matching CrossRef's current state.
-    delete_citations_for_article(article_id)
+    # with zero rows, matching CrossRef's current state. A real list replaces
+    # everything, OpenAlex rows included (the publisher's list wins); an empty
+    # one leaves any OpenAlex rows (openalex_refs.py) in place.
+    delete_citations_for_article(article_id, keep_openalex=not references)
 
     refs_inserted = 0
     refs_with_doi = 0
