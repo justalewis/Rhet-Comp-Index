@@ -8,6 +8,7 @@ History before 2026-04 is not reconstructed here. The Git log is authoritative f
 
 ### Changed (December 2026)
 
+- `python -m usage rebuild [--days N | --all] [--vacuum]` applies the current visitor classification to days older than the nightly run's three, and prunes the noise rows of days past `USAGE_PRUNE_DAYS`. The days recorded before the crawler fix were still classed under the old rules, so the address-rotating crawler kept counting as likely people there and its rows were never pruned. A rebuild no longer drops visitor-days whose rows were already pruned.
 - The scheduled maintenance run (`/api/admin/run-maintenance`, Sundays) now includes step 13, the reference refresh for lists CrossRef re-deposited after harvest, and step 16, OpenAlex reference lists for ten journals (1f7d816). Step 13 had run only in a full `python weekly_maintenance.py` pass or by hand through `Refresh-References.ps1`. The README, architecture, author-redaction and Windows docs now list steps 4–9 and 12–16.
 
 ### Added (October 2026)

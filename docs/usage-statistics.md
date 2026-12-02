@@ -232,9 +232,25 @@ problem.
 | Resolve, classify, delete raw IPs | `POST /api/admin/usage/resolve` | `python -m usage resolve` | daily 05:10 |
 | Download stale reference data | `POST /api/admin/usage/refresh-data` | `python -m usage refresh-data` | Sundays 05:40 |
 | Report | `GET /api/admin/usage/report` | `python -m usage report --from ... --to ...` | on demand |
+| Reclass past days | — | `python -m usage rebuild [--days 30 \| --all] [--vacuum]` | by hand |
 
-Both jobs share one lock, so a resolve and a refresh never overlap. The
-nightly backup copies `usage.db` alongside `articles.db`.
+The resolve, refresh and rebuild jobs share one lock, so they never overlap.
+The nightly backup copies `usage.db` alongside `articles.db`.
+
+The nightly resolve reclasses only the last three days. After a change to
+the classification rules, `rebuild` applies them to older days: it rebuilds
+each day that still has rows, one day at a time so recording keeps writing,
+and prunes the noise rows of days past `USAGE_PRUNE_DAYS`. A visitor-day
+whose rows were already pruned keeps its stored class. Repeating it changes
+nothing. `--vacuum` gives the freed space back to the disk; it holds the
+database while it runs, so stop the service first. The days recorded from
+2026-10-15 until the 2026-12-02 rules change need one run:
+
+```powershell
+cd C:\Pinakes\app
+$env:DB_PATH = 'C:\Pinakes\data\articles.db'
+C:\Pinakes\venv\Scripts\python.exe -m usage rebuild --all
+```
 
 ## Producing a grant report
 
