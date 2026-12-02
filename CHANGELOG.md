@@ -6,6 +6,10 @@ History before 2026-04 is not reconstructed here. The Git log is authoritative f
 
 ## [Unreleased]
 
+### Changed (December 2026)
+
+- The scheduled maintenance run (`/api/admin/run-maintenance`, Sundays) now includes step 13, the reference refresh for lists CrossRef re-deposited after harvest, and step 16, OpenAlex reference lists for ten journals (1f7d816). Step 13 had run only in a full `python weekly_maintenance.py` pass or by hand through `Refresh-References.ps1`. The README, architecture, author-redaction and Windows docs now list steps 4–9 and 12–16.
+
 ### Added (October 2026)
 
 - Usage statistics (`usage/`, off unless `PINAKES_USAGE_TRACKING=1`). Each request is recorded to a separate `usage.db` with its page or tool, referrer, language, browser type and a daily-rotating visitor id; `static/usage.js` adds browser-confirmed views, tool switches inside Explore and Datastories, DOI click-throughs, exports and time on page. A nightly resolver identifies networks and institutions (verified reverse DNS, RDAP, IPEDS, ROR, the Hipo universities list, DB-IP Lite), classes each visitor-day as person, likely person, bot, feed reader or datacenter, and deletes raw IP addresses. Token-gated dashboard at `/admin/usage`, a printable grant report with a public small-count mode, CSV export, `python -m usage` jobs, two Windows scheduled tasks, `usage.db` in the nightly backup, and a "Usage statistics" notice on `/about`. See `docs/usage-statistics.md`.
