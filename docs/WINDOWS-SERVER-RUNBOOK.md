@@ -637,13 +637,44 @@ server shares one small daily budget, and once it runs out OpenAlex answers
 [openalex.org/settings/api](https://openalex.org/settings/api) gives the
 server its own budget. The weekly OpenAlex enrichment steps use it too.
 
-Set it at Machine scope so the web service and the scheduled tasks both see
-it, then restart the web service. On this box the service is `Pinakes`:
+The web service needs the key in its own environment list, where `DB_PATH`
+and the admin token already live. The lookup runs in the service, and so does
+the Sunday maintenance, because `Pinakes-WeeklyMaintenance` starts it through
+the admin endpoint. Machine scope only covers scripts you run by hand. Don't
+rely on it for the service: in December 2026 a Machine-scope change plus a
+restart left the service sending the old key.
+
+First set the key at Machine scope and check that OpenAlex accepts it. Paste
+the key itself, with no angle brackets or extra quotes. The last line prints
+`200` when OpenAlex accepts the key and `401` when it doesn't recognize it:
 
 ```powershell
-[Environment]::SetEnvironmentVariable('OPENALEX_API_KEY','<key>','Machine')
+[Environment]::SetEnvironmentVariable('OPENALEX_API_KEY','PASTE-KEY-HERE','Machine')
+$k = [Environment]::GetEnvironmentVariable('OPENALEX_API_KEY','Machine')
+curl.exe -s -o NUL -w '%{http_code}' "https://api.openalex.org/works?filter=cites:W2073446045&per-page=1&api_key=$k"
+```
+
+Once it prints `200`, add the key to the service's list in the same window.
+This replaces any earlier `OPENALEX_API_KEY` line and keeps every other line.
+Don't use `nssm set AppEnvironmentExtra` here, because it overwrites the whole
+list. On this box the service is `Pinakes`:
+
+```powershell
+$svc = 'HKLM:\SYSTEM\CurrentControlSet\Services\Pinakes\Parameters'
+$lines = @((Get-ItemProperty $svc).AppEnvironmentExtra | Where-Object { $_ -and $_ -notlike 'OPENALEX_API_KEY=*' }) + "OPENALEX_API_KEY=$k"
+Set-ItemProperty $svc -Name AppEnvironmentExtra -Value ([string[]]$lines) -Type MultiString
 Restart-Service Pinakes -Force
 ```
+
+Then check it from any browser at
+`https://pinakes.wacclearinghouse.org/api/cited-by/openalex?doi=10.3102/0013189X018001016`:
+
+- `"available": true` and a `total`: the key works.
+- `"keyed": true` and `"reason": "OpenAlex returned HTTP 401"`: the service
+  has a key that OpenAlex doesn't recognize. Run the `curl.exe` test again,
+  then update the service's list.
+- `"keyed": false`: the service has no key. Check that the list update took,
+  then restart.
 
 OpenAlex results are cached for a week in `openalex_cache.db` beside
 `articles.db` (override with `PINAKES_OPENALEX_CACHE`). Deleting it is safe;
