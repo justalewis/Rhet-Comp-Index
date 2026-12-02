@@ -882,6 +882,73 @@ def test_old_noise_rows_are_pruned_but_counted(tracking, data_dir, monkeypatch):
     assert len(rows("SELECT * FROM visitor_days")) == 2      # the counts stay
 
 
+def _old_day(conn, day, visitor, cls, *, beacon=False):
+    """A visitor-day recorded and classed before the current rules."""
+    conn.execute("INSERT INTO hits (ts, day, visitor, endpoint, resolved) "
+                 "VALUES (?, ?, ?, 'main.about', 1)", (day + "T10:00:00", day, visitor))
+    if beacon:
+        conn.execute("INSERT INTO events (ts, day, visitor, type) VALUES (?, ?, ?, 'view')",
+                     (day + "T10:00:01", day, visitor))
+    conn.execute("INSERT INTO visitor_days (day, visitor, class, hits) VALUES (?, ?, ?, 1)",
+                 (day, visitor, cls))
+
+
+def test_rebuild_reclasses_old_days_and_prunes(tracking, data_dir, monkeypatch):
+    monkeypatch.setenv("USAGE_PRUNE_DAYS", "7")
+    now = store.utc_now()
+    old = (now - dt.timedelta(days=10)).date().isoformat()
+    recent = (now - dt.timedelta(days=2)).date().isoformat()
+    conn = store.connect()
+    try:
+        with conn:
+            _old_day(conn, old, "crawler000000001", "likely-human")   # one quick request
+            _old_day(conn, old, "person0000000001", "human", beacon=True)
+            _old_day(conn, recent, "crawler000000002", "likely-human")
+            # Pruned under the old rules: no rows left to rebuild it from.
+            conn.execute("INSERT INTO visitor_days (day, visitor, class, hits) "
+                         "VALUES (?, 'prunedbot0000001', 'bot', 3)", (old,))
+    finally:
+        conn.close()
+
+    result = resolve.rebuild(days=30, now=now)
+
+    assert result["ok"] and result["days"] == 2
+    assert result["classes_before"] == {"bot": 1, "human": 1, "likely-human": 2}
+    assert result["classes_after"] == {"bot": 1, "human": 1, "unverified": 2}
+    assert (result["pruned_hits"], result["pruned_events"]) == (1, 0)
+    classes = {r["visitor"]: r["class"] for r in rows("SELECT visitor, class FROM visitor_days")}
+    assert classes == {"crawler000000001": "unverified", "person0000000001": "human",
+                       "crawler000000002": "unverified", "prunedbot0000001": "bot"}
+    # The old crawler's row is pruned; the recent one waits for USAGE_PRUNE_DAYS.
+    assert sorted(r["visitor"] for r in rows("SELECT visitor FROM hits")) == [
+        "crawler000000002", "person0000000001"]
+    # Running it again changes nothing.
+    again = resolve.rebuild(days=30, now=now)
+    assert again["classes_after"] == result["classes_after"]
+    assert (again["pruned_hits"], again["pruned_events"]) == (0, 0)
+
+
+def test_rebuild_days_limits_the_span(tracking, data_dir):
+    now = store.utc_now()
+    old = (now - dt.timedelta(days=40)).date().isoformat()
+    conn = store.connect()
+    try:
+        with conn:
+            _old_day(conn, old, "crawler000000003", "likely-human")
+    finally:
+        conn.close()
+    assert resolve.rebuild(days=30, now=now)["days"] == 0
+    assert rows("SELECT class FROM visitor_days") == [{"class": "likely-human"}]
+    assert resolve.rebuild(days=None, now=now)["days"] == 1
+    assert rows("SELECT class FROM visitor_days") == [{"class": "unverified"}]
+
+
+def test_rebuild_command(tracking, data_dir, capsys):
+    from usage.__main__ import main
+    assert main(["rebuild", "--days", "5"]) == 0
+    assert json.loads(capsys.readouterr().out)["days"] == 0
+
+
 def test_stale_cache_rows_expire(tracking, data_dir):
     conn = store.connect()
     try:

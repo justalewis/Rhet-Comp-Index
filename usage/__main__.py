@@ -1,6 +1,8 @@
 """Command-line jobs for usage statistics.
 
     python -m usage resolve                 resolve addresses, rebuild visitor-days
+    python -m usage rebuild [--days 30 | --all] [--vacuum]
+                                            reclass past days under the current rules
     python -m usage refresh-data [--force]  download IP databases and institution lists
     python -m usage report --from 2026-09-01 --to 2026-12-31 [--format html|zip|json]
                            [--public] [--include-likely] [--out FILE]
@@ -21,6 +23,14 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="python -m usage", description=__doc__.split("\n\n")[0])
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("resolve", help="resolve addresses and rebuild visitor-days")
+    rb = sub.add_parser("rebuild", help="reclass past visitor-days under the current rules "
+                                        "and prune what is now noise")
+    span = rb.add_mutually_exclusive_group()
+    span.add_argument("--days", type=int, default=30, help="how many days back (default 30)")
+    span.add_argument("--all", action="store_true", help="every recorded day")
+    rb.add_argument("--vacuum", action="store_true",
+                    help="give the freed space back to the disk afterwards "
+                         "(stop the service first)")
     r = sub.add_parser("refresh-data", help="download IP databases and institution lists")
     r.add_argument("--force", action="store_true", help="re-download even if current")
     rep = sub.add_parser("report", help="write the usage report")
@@ -39,6 +49,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "resolve":
         from .resolve import run
         result = run()
+        print(json.dumps(result, indent=2))
+        return 0 if result.get("ok") else 1
+
+    if args.cmd == "rebuild":
+        from .resolve import rebuild
+        result = rebuild(days=None if args.all else args.days, vacuum=args.vacuum)
         print(json.dumps(result, indent=2))
         return 0 if result.get("ok") else 1
 

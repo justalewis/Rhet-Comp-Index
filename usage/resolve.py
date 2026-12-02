@@ -51,25 +51,34 @@ def prune_after_days() -> int:
         return 7
 
 
-def prune_noise(conn, now: _dt.datetime) -> tuple[int, int]:
-    """Delete the raw rows behind bot, unverified and datacenter visitor-days
-    older than USAGE_PRUNE_DAYS (default 7). Their visitor_days rows, with the
-    counts, stay; only the per-request detail goes. Feed readers are kept for
-    their subscriber counts, and people's rows are never pruned.
+def prune_cutoff(now: _dt.datetime) -> str:
+    """The first day whose noise rows are still kept."""
+    return (now.date() - _dt.timedelta(days=prune_after_days())).isoformat()
 
-    Safe because rebuild_days only revisits the last few days and days that
-    still had unresolved rows, and this runs after the rebuild in the same
-    job, so a pruned day is never rebuilt from what is left of it."""
-    cutoff = (now.date() - _dt.timedelta(days=prune_after_days())).isoformat()
+
+def prune_noise(conn, now: _dt.datetime, day: str | None = None) -> tuple[int, int]:
+    """Delete the raw rows behind bot, unverified and datacenter visitor-days
+    older than USAGE_PRUNE_DAYS (default 7), or only those of `day` when given.
+    Their visitor_days rows, with the counts, stay; only the per-request detail
+    goes. Feed readers are kept for their subscriber counts, and people's rows
+    are never pruned.
+
+    A pruned visitor-day can still be rebuilt: rebuild_days rewrites only the
+    visitors it finds rows for and leaves the others' stored rows alone."""
+    cutoff = prune_cutoff(now)
     marks = ",".join("?" * len(NOISE_CLASSES))
+    if day is None:
+        where, params = "day < ?", (cutoff,)
+    else:
+        where, params = "day = ? AND day < ?", (day, cutoff)
     hits = conn.execute(
-        "DELETE FROM hits WHERE day < ? AND EXISTS (SELECT 1 FROM visitor_days v "
+        f"DELETE FROM hits WHERE {where} AND EXISTS (SELECT 1 FROM visitor_days v "
         f"WHERE v.day = hits.day AND v.visitor = hits.visitor AND v.class IN ({marks}))",
-        (cutoff, *NOISE_CLASSES)).rowcount
+        (*params, *NOISE_CLASSES)).rowcount
     events = conn.execute(
-        "DELETE FROM events WHERE day < ? AND EXISTS (SELECT 1 FROM visitor_days v "
+        f"DELETE FROM events WHERE {where} AND EXISTS (SELECT 1 FROM visitor_days v "
         f"WHERE v.day = events.day AND v.visitor = events.visitor AND v.class IN ({marks}))",
-        (cutoff, *NOISE_CLASSES)).rowcount
+        (*params, *NOISE_CLASSES)).rowcount
     return hits, events
 
 
@@ -163,7 +172,11 @@ def _mode(counter: collections.Counter):
 
 
 def rebuild_days(conn, days) -> int:
-    """Recompute visitor_days for each day given. Returns rows written."""
+    """Recompute visitor_days for each day given. Returns rows written.
+
+    Only visitors with rows left that day are rewritten. A visitor-day whose
+    per-request rows were pruned keeps its stored row and class, since there
+    is nothing left to recompute it from."""
     written = 0
     for day in sorted(set(days)):
         agg: dict[str, dict] = {}
@@ -241,14 +254,83 @@ def rebuild_days(conn, days) -> int:
                 _mode(v["country"]), _mode(v["region"]), _mode(v["city"]), flat["net_class"],
                 _mode(v["institution_id"]), v["device"], v["lang"], v["ref_host"], v["bot"],
             ))
-        conn.execute("DELETE FROM visitor_days WHERE day = ?", (day,))
         conn.executemany(
-            "INSERT INTO visitor_days (day, visitor, class, beacon, hits, pages, tool_runs, tools, "
+            "INSERT OR REPLACE INTO visitor_days (day, visitor, class, beacon, hits, pages, "
+            "tool_runs, tools, "
             "peak_per_min, engaged_ms, first_ts, last_ts, country, region, city, net_class, "
             "institution_id, device, lang, ref_host, bot) "
             "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", rows)
         written += len(rows)
     return written
+
+
+def rebuild(*, days: int | None = 30, now: _dt.datetime | None = None,
+            vacuum: bool = False) -> dict:
+    """Reclass past visitor-days under the current rules, then prune.
+
+    The nightly run rebuilds only the last REBUILD_DAYS days, so a change to
+    classify_visitor leaves older days classed the old way, and prune_noise
+    keeps their rows when the old class wasn't noise. This rebuilds every day
+    in the last `days` (every recorded day when `days` is None) that still has
+    rows, one day per transaction so recording can keep writing in between,
+    and prunes each day that is past USAGE_PRUNE_DAYS. A day already rebuilt
+    under the current rules comes out the same, so it is safe to repeat.
+
+    `vacuum` gives the freed space back to the disk afterwards. VACUUM holds
+    the database for its whole run, and recording drops what it can't write
+    in that time, so run it with the service stopped."""
+    if not JOB_LOCK.acquire(blocking=False):
+        return {"ok": False, "error": "a usage job is already running"}
+    try:
+        now = now or store.utc_now()
+        cutoff = prune_cutoff(now)
+        conn = store.connect()
+        try:
+            if days is None:
+                where, params = "", ()
+            else:
+                since = (now.date() - _dt.timedelta(days=max(1, days) - 1)).isoformat()
+                where, params = "WHERE day >= ?", (since,)
+            todo = sorted(r[0] for r in conn.execute(
+                f"SELECT day FROM hits {where} UNION SELECT day FROM events {where}",
+                params * 2))
+
+            def classes() -> dict:
+                if not todo:
+                    return {}
+                return {r[0]: r[1] for r in conn.execute(
+                    "SELECT class, COUNT(*) FROM visitor_days WHERE day BETWEEN ? AND ? "
+                    "GROUP BY class ORDER BY class", (todo[0], todo[-1]))}
+
+            before = classes()
+            written = pruned_hits = pruned_events = 0
+            for day in todo:
+                with conn:
+                    written += rebuild_days(conn, [day])
+                    if day < cutoff:
+                        h, e = prune_noise(conn, now, day=day)
+                        pruned_hits += h
+                        pruned_events += e
+            result = {"ok": True, "days": len(todo),
+                      "first_day": todo[0] if todo else None,
+                      "last_day": todo[-1] if todo else None,
+                      "visitor_days": written, "pruned_hits": pruned_hits,
+                      "pruned_events": pruned_events,
+                      "classes_before": before, "classes_after": classes()}
+            if vacuum:
+                conn.execute("VACUUM")
+                result["vacuumed"] = True
+            else:
+                try:
+                    conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+                except Exception:  # noqa: BLE001 — a busy log is checkpointed next time
+                    pass
+            log.warning("usage rebuild finished: %s", json.dumps(result))
+            return result
+        finally:
+            conn.close()
+    finally:
+        JOB_LOCK.release()
 
 
 # ── Network identification ───────────────────────────────────────────────────
