@@ -1,8 +1,10 @@
-# Database — never commit, lives on the Fly.io volume
+# Database: never commit. Production keeps it in C:\Pinakes\data on the server.
 articles.db
 articles.db-shm
 articles.db-wal
 *.db
+# Copies taken before a load or migration: articles.db.bak-<tag>-<timestamp>
+*.db.bak*
 *.sqlite
 *.sqlite3
 
