@@ -657,17 +657,27 @@ before their target joined the index, then links references with no DOI to
 articles with no DOI by title, year and author; `repair_replacement_chars.py`
 (step 15) restores characters that publishers' Crossref deposits replaced
 with U+FFFD, copying them from the publisher's page. To run either now
-instead of waiting for Sunday, from the app folder (each takes under ten
-minutes; both are safe to repeat):
+instead of waiting for Sunday (each takes under ten minutes; both are safe
+to repeat), deploy first, back up, and run them when the daily fetch and
+Sunday maintenance aren't running:
 
 ```powershell
-python ref_matcher.py --apply
-python repair_replacement_chars.py --apply
+& C:\Pinakes\app\deploy\windows\Backup-Pinakes.ps1 -Label before-ref-matching
+Set-Location C:\Pinakes\app
+$env:DB_PATH = 'C:\Pinakes\data\articles.db'
+$env:PYTHONIOENCODING = 'utf-8'
+C:\Pinakes\venv\Scripts\python.exe ref_matcher.py --apply --report C:\Pinakes\logs\ref-matcher-title-links.csv
+C:\Pinakes\venv\Scripts\python.exe repair_replacement_chars.py --apply --report-dir C:\Pinakes\logs
+Restart-Service Pinakes -Force
 ```
 
-Each prints a summary. `ref_matcher.py --report <file.csv>` lists every
-title link it makes; `repair_replacement_chars.py` writes its report, with
-the old values for rollback, to `data_exports\`. Characters it cannot settle
+Set `DB_PATH` first. Without it both scripts look for `articles.db` in the
+app folder, create an empty one there, and report nothing to do. The restart
+refreshes the in-memory citation counts.
+
+`ref_matcher.py --report` lists every title link it makes;
+`repair_replacement_chars.py` writes its report, with the old values for
+rollback, to `--report-dir`. Characters it cannot settle
 from the page or from punctuation rules (usually accented letters in French
 or Spanish titles) are left as they are and listed in the report.
 
