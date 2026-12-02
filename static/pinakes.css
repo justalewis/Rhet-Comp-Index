@@ -2578,4 +2578,17 @@ table.coverage tbody tr:last-child > * { border-bottom: 2px solid var(--gloss); 
 }
 .citedby-link:hover { color: var(--terracotta); text-decoration: underline; text-underline-offset: 0.18em; }
 .openalex-check summary { cursor: pointer; }
+.fn-ref {
+  font-family: var(--f-ui); font-size: 0.38em; line-height: 0;
+  vertical-align: super; margin-left: 0.12em;
+}
+.fn-ref a { color: var(--dilute); text-decoration: none; }
+.fn-ref a:hover, .fn-ref a:focus-visible, .fn-back:hover { color: var(--terracotta); }
+.citedby-credit {
+  font-family: var(--f-ui); font-size: var(--text-xs); color: var(--dilute);
+  max-width: 70ch; margin: var(--space-5) 0 0; padding-top: var(--space-2);
+  border-top: 1px solid var(--rule);
+}
+.citedby-credit sup { line-height: 0; }
+.fn-back { color: var(--dilute); text-decoration: none; margin-left: 0.15em; }
 .openalex-check .citation-list { margin-top: var(--space-2); }

@@ -28,7 +28,7 @@
 {% block content %}
 
     <div class="column-head">
-      <h2>Who cites this?</h2>
+      <h2>Who cites this?<sup class="fn-ref"><a href="#credit-note" id="credit-ref" aria-label="Footnote 1">1</a></sup></h2>
     </div>
 
     <p class="page-intro">This lookup finds the articles in Pinakes whose reference lists cite a given work, including works the index doesn't hold, like a book or an article in an education journal. Search by DOI, or by title and an author's last name for works that have no DOI. For a DOI, OpenAlex adds citing articles that Pinakes's own reference data misses.</p>
@@ -115,6 +115,8 @@
       <p>Generation 1 is every article that cites the work. Generation 2 is every article in Pinakes that cites a generation-1 article; its <em>cites_via</em> column names which one. Each row carries the article's DOI when it has one. Pinakes rebuilds an article's reference rows whenever a publisher re-deposits its list, so anything you code against this file should key on DOIs, not on row numbers.</p>
       </div>
     </details>
+
+    <p class="citedby-credit" id="credit-note"><sup>1</sup> Thanks so much to <a href="https://liberalarts.tulane.edu/english/people/andrew-ridgeway" target="_blank" rel="noopener">Andrew Ridgeway</a> for suggesting this direly needed but heretofore overlooked feature in Pinakes. <a class="fn-back" href="#credit-ref" aria-label="Back to the title">&#8617;&#xFE0E;</a></p>
 
 {% endblock %}
 
