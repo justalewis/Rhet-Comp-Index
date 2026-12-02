@@ -23,7 +23,7 @@ is the step-by-step procedure. This file is just the inventory.
 | `Install-PinakesTasks.ps1` | Register / list / remove the scheduled jobs. |
 | `Watch-PinakesHealth.ps1` | Restarts the service when it is running but `/health` has stopped answering. Run every 5 min by `Pinakes-HealthWatchdog`. |
 | `Set-PinakesService.ps1` | NSSM service settings: stdout/stderr logs with rotation, waitress threads, `PYTHONUNBUFFERED`. |
-| `Refresh-References.ps1` | Re-harvests reference lists CrossRef re-deposited after Pinakes harvested them (`ref_refresh.py`, weekly step 13, which the scheduled maintenance run does not include). Backs up first, then restarts the service. |
+| `Refresh-References.ps1` | Re-harvests reference lists CrossRef re-deposited after Pinakes harvested them (`ref_refresh.py`, step 13 of the Sunday maintenance run), for a run outside the schedule. Backs up first, then restarts the service. |
 | `Load-WLN.ps1` | One-time load of *WLN: A Journal of Writing Center Scholarship* (v1–51) into the live database. |
 | `Load-WritingSpaces.ps1` | One-time load of *Writing Spaces* (vols 1–6 and the Assignment and Activity Archive) into the live database. |
 | `scrub_usage_backup.py` | Strips raw IP addresses and visitor-id salts from the nightly copy of `usage.db`. `Backup-Pinakes.ps1` runs it on the copy, never on the live file. |

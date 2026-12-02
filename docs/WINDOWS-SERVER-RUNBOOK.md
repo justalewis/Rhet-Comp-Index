@@ -982,7 +982,7 @@ All in `C:\Pinakes\app\deploy\windows\`. Every `.ps1` except
 | `Backup-Pinakes.ps1` | Take a database backup on demand. |
 | `Install-PinakesTasks.ps1` | Register, list, or remove the scheduled jobs. |
 | `Watch-PinakesHealth.ps1` | Health watchdog, run every 5 min by `Pinakes-HealthWatchdog`. `-DryRun` to try it. |
-| `Refresh-References.ps1` | Re-harvest reference lists CrossRef re-deposited after harvest (weekly step 13, not in the scheduled run). `-DryRun` to see what it would do. |
+| `Refresh-References.ps1` | Re-harvest reference lists CrossRef re-deposited after harvest (step 13 of the Sunday maintenance run; this runs it outside the schedule). `-DryRun` to see what it would do. |
 | `Load-WLN.ps1`, `Load-WritingSpaces.ps1` | One-time loads of WLN and Writing Spaces into the live database. |
 | `Set-PinakesService.ps1` | NSSM service settings: log files, rotation, waitress threads. `-Show` to inspect. |
 | `Pinakes.Common.ps1` | Shared config and helpers. Dot-sourced by the others; not run directly. |

@@ -80,7 +80,7 @@ The former Fly.io deployment ([`fly.toml`](fly.toml), [`Dockerfile`](Dockerfile)
 | `Pinakes-NightlyBackup` | 02:00 daily | `Backup-Pinakes.ps1` — local SQLite backup (see [Backups](#backups)) |
 | `Pinakes-DailyFetch` | 03:23 daily | `POST /fetch` — incremental CrossRef fetch, then the RSS/OAI and scraper passes |
 | `Pinakes-Prewarm` | 04:15 daily | `POST /api/admin/prewarm` — rebuild cached aggregates |
-| `Pinakes-WeeklyMaintenance` | 04:45 Sundays | `POST /api/admin/run-maintenance` — steps 4–9 and 12 of `weekly_maintenance.py` (citations, OpenAlex, LiCS references, retag + FTS, OA backfill, OpenAlex citation counts, book harvest) |
+| `Pinakes-WeeklyMaintenance` | 04:45 Sundays | `POST /api/admin/run-maintenance` — steps 4–9 and 12–16 of `weekly_maintenance.py` (citations, reference refresh, OpenAlex, OpenAlex reference lists, LiCS references, reference matching, replacement-character repair, retag + FTS, OA backfill, OpenAlex citation counts, book harvest) |
 | `Pinakes-UsageResolve` | 05:10 daily | `POST /api/admin/usage/resolve` — usage statistics; also deletes raw IPs |
 | `Pinakes-UsageData` | 05:40 Sundays | `POST /api/admin/usage/refresh-data` — refresh the IP databases when stale |
 | `Pinakes-HealthWatchdog` | every 5 min | `Watch-PinakesHealth.ps1` — restart the service if it is running but `/health` stops answering |
@@ -218,7 +218,7 @@ Rhet-Comp-Index/
 ├── rss_fetcher.py               RSS / OAI-PMH / WordPress ingester
 ├── scraper.py                   Per-journal HTML scrapers
 ├── deep_refresh.py              Full corpus revalidation (POST /fetch with {"deep": true})
-├── weekly_maintenance.py        Numbered maintenance pipeline; /api/admin/run-maintenance runs steps 4–9 and 12
+├── weekly_maintenance.py        Numbered maintenance pipeline; /api/admin/run-maintenance runs steps 4–9 and 12–16
 │
 ├── enrich_openalex.py           OpenAlex affiliation + abstract enrichment
 ├── openalex_citations.py        OpenAlex citation backfill
