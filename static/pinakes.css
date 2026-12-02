@@ -2544,3 +2544,38 @@ table.coverage td, table.coverage th[scope="row"] {
 table.coverage tbody tr:last-child > * { border-bottom: 2px solid var(--gloss); }
 .coverage-table td.num, table.coverage td.num,
 .coverage-table th.num, table.coverage th.num { text-align: right; white-space: nowrap; }
+
+
+/* -- Who cites this? (/cited-by, and its entry points on article pages) -- */
+
+.citedby-form { max-width: 46rem; margin: var(--space-4) 0 var(--space-5); }
+.citedby-form input[type="text"] {
+  width: 100%; box-sizing: border-box;
+  font: inherit; font-family: var(--f-ui); font-size: var(--text-sm);
+  padding: 0.45rem 0.6rem; border: 1px solid var(--rule); background: transparent; color: var(--gloss);
+}
+.citedby-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.citedby-row .alerts-field { flex: 2 1 16rem; }
+.citedby-row .citedby-author { flex: 1 1 10rem; }
+.citedby-or {
+  font-family: var(--f-ui); font-size: var(--text-xs); color: var(--dilute);
+  margin: calc(-1 * var(--space-2)) 0 var(--space-2);
+}
+.citedby-results { margin-bottom: var(--space-5); }
+.citedby-seed, .citedby-note {
+  font-family: var(--f-ui); font-size: var(--text-sm); color: var(--dilute);
+  max-width: 70ch; margin: var(--space-3) 0;
+}
+.citedby-ref {
+  display: block; font-family: var(--f-ui); font-size: var(--text-xs);
+  color: var(--dilute-light); margin-top: 0.25rem; max-width: 80ch;
+}
+.citedby-flag { border-bottom: 1px dotted currentColor; cursor: help; }
+.citedby-link {
+  display: inline-block; margin-top: 0.25rem;
+  font-family: var(--f-ui); font-size: var(--text-xs); color: var(--dilute);
+  text-decoration: none;
+}
+.citedby-link:hover { color: var(--terracotta); text-decoration: underline; text-underline-offset: 0.18em; }
+.openalex-check summary { cursor: pointer; }
+.openalex-check .citation-list { margin-top: var(--space-2); }

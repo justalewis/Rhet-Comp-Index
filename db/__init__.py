@@ -117,6 +117,20 @@ from .user_tags import (
     submit_user_tag,
 )
 
+from .cited_by import (
+    article_id_for_doi_map,
+    articles_by_ids,
+    citer_counts_for_dois,
+    citers_by_doi,
+    citers_by_reference_text,
+    find_article_by_title,
+    normalize_doi,
+    normalize_title,
+    reference_display,
+    second_generation,
+    title_index,
+)
+
 from .citations import (
     delete_citations_for_article,
     get_article_all_references,
@@ -252,4 +266,15 @@ __all__ = [
     "upsert_book",
     "upsert_citation",
     "upsert_institution",
+    "article_id_for_doi_map",
+    "articles_by_ids",
+    "citer_counts_for_dois",
+    "citers_by_doi",
+    "citers_by_reference_text",
+    "find_article_by_title",
+    "normalize_doi",
+    "normalize_title",
+    "reference_display",
+    "second_generation",
+    "title_index",
 ]

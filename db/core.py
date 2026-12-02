@@ -815,6 +815,28 @@ def _migrate_v16_to_v17(conn):
         )
 
 
+def _migrate_v17_to_v18(conn):
+    """Record how each in-index citation link was made (v17 → v18).
+
+    `citations.match_method` is NULL for rows written before v18 and by the
+    harvesters, which only ever link by DOI; 'doi' for links that
+    ref_matcher.py re-resolved by DOI; and 'title' for links ref_matcher.py
+    made by title and author to an article that has no DOI. A DOI always
+    outranks a title match: the matcher never title-matches a reference that
+    carries a real DOI, and on every run it re-resolves any title-matched row
+    that has since gained one. The column is what lets it find those rows,
+    and what lets the article page mark a link as inferred rather than
+    deposited. Idempotent via PRAGMA inspection.
+    """
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(citations)").fetchall()}
+    if "match_method" not in cols:
+        conn.execute("ALTER TABLE citations ADD COLUMN match_method TEXT")
+    conn.execute(
+        "CREATE INDEX IF NOT EXISTS idx_citations_match_method "
+        "ON citations(match_method) WHERE match_method IS NOT NULL"
+    )
+
+
 def init_db():
     with get_conn() as conn:
         cols = [r[1] for r in conn.execute("PRAGMA table_info(articles)").fetchall()]
@@ -872,6 +894,9 @@ def init_db():
         # Always run v17 migration — idempotent via IF NOT EXISTS; a no-op
         # with a warning while duplicate citation rows remain.
         _migrate_v16_to_v17(conn)
+
+        # Always run v18 migration — idempotent via PRAGMA inspection.
+        _migrate_v17_to_v18(conn)
 
         conn.commit()
 

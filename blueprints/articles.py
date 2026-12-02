@@ -13,6 +13,7 @@ from db import (
     get_coverage_stats,
     search_articles_autocomplete,
     get_approved_user_tags,
+    citer_counts_for_dois,
 )
 from journals import UNAVAILABLE_JOURNALS
 from tagger import TAG_NAMES
@@ -72,6 +73,10 @@ def article_detail(article_id):
     cited_by            = get_article_citations(article_id)
     all_refs            = get_article_all_references(article_id)
     in_index_count      = sum(1 for r in all_refs if r["in_index"])
+    # How many articles here cite each outside reference, so the reference
+    # list can offer "cited by N here" without a query per reference.
+    ref_counts          = citer_counts_for_dois(
+        r["doi"] for r in all_refs if not r["in_index"] and r.get("doi"))
     author_affiliations = get_article_affiliations(article_id)
     approved_user_tags  = get_approved_user_tags(article_id)
     print_journals, web_journals, all_journals, journal_groups = _get_sidebar()
@@ -88,6 +93,7 @@ def article_detail(article_id):
         cited_by=cited_by,
         all_refs=all_refs,
         in_index_count=in_index_count,
+        ref_counts=ref_counts,
         author_affiliations=author_affiliations,
         print_journals=print_journals,
         web_journals=web_journals,

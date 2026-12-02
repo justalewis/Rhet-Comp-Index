@@ -112,6 +112,11 @@ def reconcile_journal(name: str, issn: str, dry_run: bool) -> int:
             if new_title is None:
                 not_in_crossref += 1
                 continue
+            # Crossref's copy of some titles carries U+FFFD where the deposit
+            # lost a character; repair_replacement_chars.py restores those from
+            # the publisher's page. Never trade a repaired title back.
+            if "�" in new_title and "�" not in (r["title"] or ""):
+                continue
             if new_title != r["title"]:
                 updates.append((new_title, r["id"]))
 

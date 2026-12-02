@@ -92,6 +92,7 @@ def get_article_all_references(article_id):
                 c.target_doi,
                 c.raw_reference,
                 c.ord,
+                c.match_method,
                 a.id        AS a_id,
                 a.title     AS a_title,
                 a.authors   AS a_authors,
@@ -125,6 +126,7 @@ def get_article_all_references(article_id):
                 "pub_date": row["a_pub_date"],
                 "journal":  row["a_journal"],
                 "doi":      row["a_doi"],
+                "match_method": row["match_method"],
             })
         else:
             raw = {}

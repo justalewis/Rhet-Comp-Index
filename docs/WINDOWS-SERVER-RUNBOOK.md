@@ -627,6 +627,50 @@ the ORCID developer console — on production,
 
 ---
 
+## Who-cites-this lookup and OpenAlex
+
+The lookup at `/cited-by` (linked from every article page's reference list)
+answers from Pinakes's own reference lists and, for a DOI, from OpenAlex.
+OpenAlex meters requests without a key: every keyless request from this
+server shares one small daily budget, and once it runs out OpenAlex answers
+429 and the page falls back to Pinakes-only results. A free key from
+[openalex.org/settings/api](https://openalex.org/settings/api) gives the
+server its own budget. The weekly OpenAlex enrichment steps use it too.
+
+Set it at Machine scope so the web service and the scheduled tasks both see
+it, then restart the web service. On this box the service is `Pinakes`:
+
+```powershell
+[Environment]::SetEnvironmentVariable('OPENALEX_API_KEY','<key>','Machine')
+Restart-Service Pinakes -Force
+```
+
+OpenAlex results are cached for a week in `openalex_cache.db` beside
+`articles.db` (override with `PINAKES_OPENALEX_CACHE`). Deleting it is safe;
+it refills on demand.
+
+### Reference matching and character repair
+
+Weekly maintenance runs two passes after the reference harvest:
+`ref_matcher.py` (step 14) links references by DOI, including ones harvested
+before their target joined the index, then links references with no DOI to
+articles with no DOI by title, year and author; `repair_replacement_chars.py`
+(step 15) restores characters that publishers' Crossref deposits replaced
+with U+FFFD, copying them from the publisher's page. To run either now
+instead of waiting for Sunday, from the app folder (each takes under ten
+minutes; both are safe to repeat):
+
+```powershell
+python ref_matcher.py --apply
+python repair_replacement_chars.py --apply
+```
+
+Each prints a summary. `ref_matcher.py --report <file.csv>` lists every
+title link it makes; `repair_replacement_chars.py` writes its report, with
+the old values for rollback, to `data_exports\`. Characters it cannot settle
+from the page or from punctuation rules (usually accented letters in French
+or Spanish titles) are left as they are and listed in the report.
+
 ## Reference
 
 ### The scripts

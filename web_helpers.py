@@ -337,7 +337,8 @@ def public_url_for(endpoint, **values):
 # cheap list pages (/articles, /authors) do NOT. /citations and /explore and
 # /export have no cheaper sibling to worry about; the /api/citations/* graph
 # routes start with /api and so never match here.
-_EXPENSIVE_PREFIXES = ("/explore", "/export", "/citations", "/article/", "/author/")
+_EXPENSIVE_PREFIXES = ("/explore", "/export", "/citations", "/cited-by",
+                       "/article/", "/author/")
 
 _MAX_EXPENSIVE_INFLIGHT = _safe_int(
     os.environ.get("PINAKES_MAX_EXPENSIVE_INFLIGHT"), 6, lo=1, hi=1000

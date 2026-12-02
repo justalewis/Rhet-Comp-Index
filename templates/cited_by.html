@@ -1,0 +1,123 @@
+{% extends "base-alexandrian.html" %}
+
+{% block title %}Who cites this? — Pinakes{% endblock %}
+
+{% block head_extra %}
+<meta name="description" content="Find the articles in Pinakes whose reference lists cite a given work, including books and articles outside the index.">
+<meta name="robots" content="noindex">
+{% endblock %}
+
+{%- macro citer_item(r) %}
+  {%- set year = r.pub_date[:4] if r.pub_date else '' %}
+  <li class="citation-item">
+    <span class="citation-byline">
+      {%- if r.authors %}{{ r.authors | redact_authors | truncate(80, true, '…') }}{% endif %}
+      {%- if year %} ({{ year }}){% endif %}
+    </span>
+    <a class="citation-title" href="/article/{{ r.id }}">{{ r.title }}</a>
+    <span class="citation-journal">
+      {{ r.journal }}
+      {%- if r.linked_by == 'title' %} &middot; <span class="citedby-flag" title="This reference has no DOI. Pinakes linked it by title and author.">linked by title</span>{% endif %}
+    </span>
+    {%- if r.reference %}
+    <span class="citedby-ref">{{ r.reference | truncate(220, true, '…') }}</span>
+    {%- endif %}
+  </li>
+{%- endmacro %}
+
+{% block content %}
+
+    <div class="column-head">
+      <h2>Who cites this?</h2>
+    </div>
+
+    <p class="page-intro">This lookup finds the articles in Pinakes whose reference lists cite a given work, including works the index doesn't hold, like a book or an article in an education journal. Search by DOI, or by title and an author's last name for works that have no DOI. For a DOI, OpenAlex adds citing articles that Pinakes's own reference data misses.</p>
+
+    <form class="citedby-form" method="get" action="/cited-by" autocomplete="off">
+      <div class="alerts-field">
+        <label for="cb-doi">DOI</label>
+        <input type="text" id="cb-doi" name="doi" value="{{ raw_doi }}" placeholder="e.g., 10.3102/0013189X018001016">
+      </div>
+      <p class="citedby-or">or, for a work without a DOI</p>
+      <div class="citedby-row">
+        <div class="alerts-field">
+          <label for="cb-title">Title</label>
+          <input type="text" id="cb-title" name="title" value="{{ title }}" placeholder="e.g., Teaching for Transfer">
+        </div>
+        <div class="alerts-field citedby-author">
+          <label for="cb-author">Author's last name</label>
+          <input type="text" id="cb-author" name="author" value="{{ author }}" placeholder="e.g., Perkins">
+        </div>
+      </div>
+      <button type="submit" class="fetch-btn">Find citing articles &rarr;</button>
+    </form>
+
+    {% if error %}
+    <p class="citation-empty">{{ error }}</p>
+    {% endif %}
+
+    {% if searched %}
+    <section class="citedby-results">
+
+      {% if seed %}
+      <p class="citedby-seed">This work is in the index: <a href="/article/{{ seed.id }}">{{ seed.title }}</a> ({{ seed.journal }}{% if seed.pub_date %}, {{ seed.pub_date[:4] }}{% endif %}).</p>
+      {% elif doi %}
+      <p class="citedby-seed">This work is outside the index. The results come from the references to it in Pinakes articles. <a href="https://doi.org/{{ doi }}" target="_blank" rel="noopener">Open the DOI &#8599;</a></p>
+      {% else %}
+      <p class="citedby-seed">Matching on reference text: every stored reference that contains &ldquo;{{ title }}&rdquo; and &ldquo;{{ author }}&rdquo;. Check the reference under each result, since a shared title can belong to a different work.</p>
+      {% endif %}
+
+      <h3 class="detail-section-head">In Pinakes's reference lists <span class="citation-count">({{ citers | length }})</span></h3>
+      {% if citers %}
+      <ol class="citation-list">
+        {% for r in citers %}{{ citer_item(r) }}{% endfor %}
+      </ol>
+      {% else %}
+      <p class="citation-empty">No article in Pinakes cites this in the reference lists it has. Reference lists exist for only part of the index (see <a href="/coverage">coverage</a>), so this is not the same as no citations.</p>
+      {% endif %}
+
+      {% if doi %}
+      <h3 class="detail-section-head">From OpenAlex</h3>
+      <div id="openalex-citers" class="citedby-openalex" data-doi="{{ doi }}">
+        <p class="citation-pending">Checking OpenAlex for citing articles Pinakes doesn't have&hellip;</p>
+      </div>
+      {% endif %}
+
+      <h3 class="detail-section-head">The network one step out</h3>
+      {% if gen2_count %}
+      <p class="citedby-note">{{ gen2_count }} more article{{ 's' if gen2_count != 1 }} in Pinakes cite{{ 's' if gen2_count == 1 }} the articles above. The export lists both generations, with the citer each second-generation article came through.</p>
+      {% else %}
+      <p class="citedby-note">No article in Pinakes cites the articles above yet. The export still lists the first generation.</p>
+      {% endif %}
+
+      {%- set qs = ('doi=' ~ (doi | urlencode)) if doi else ('title=' ~ (title | urlencode) ~ '&author=' ~ (author | urlencode)) %}
+      <div class="btn-row">
+        {% if doi %}
+        <a class="btn" href="/cited-by/export.csv?{{ qs }}&amp;openalex=1" rel="nofollow">Download the network with OpenAlex (CSV) &rarr;</a>
+        <a class="btn btn-quiet" href="/cited-by/export.csv?{{ qs }}" rel="nofollow">Pinakes data only (CSV)</a>
+        {% else %}
+        <a class="btn" href="/cited-by/export.csv?{{ qs }}" rel="nofollow">Download the network (CSV) &rarr;</a>
+        {% endif %}
+      </div>
+    </section>
+    {% endif %}
+
+    <details class="abstract-toggle methodology-section">
+      <summary class="methodology-summary">How this works</summary>
+      <div class="methodology-body">
+      <h4 class="methodology-heading">Pinakes's reference lists</h4>
+      <p>Pinakes keeps the full reference list for every article whose publisher deposits one with <a href="https://www.crossref.org/" target="_blank" rel="noopener">Crossref</a>, plus the lists it scrapes from a few journals. That includes references to works outside the index. A DOI search finds every stored reference carrying that DOI. A title search finds every stored reference whose text contains both the title and the author's name, which is how works without DOIs are found. Some links are marked <em>linked by title</em>: the reference has no DOI, and Pinakes matched it to an article in a journal without DOIs by title, year, and author.</p>
+      <h4 class="methodology-heading">OpenAlex</h4>
+      <p><a href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex</a> builds its own citation data from Crossref and from the articles themselves, so it often finds citers whose publishers never deposited references. Its citers count here when they are Pinakes articles: the DOI is in the index, or, for journals without DOIs, the title matches exactly and the year is within one. Everything else is counted and linked, not listed. OpenAlex results are cached for a week.</p>
+      <h4 class="methodology-heading">What's missing</h4>
+      <p>Neither source sees everything. Several journals deposit no references at all, and some have no DOIs, so their articles are invisible as citers and hard to find as cited works. Older NCTE articles are a gap in Pinakes's data. Treat every count here as a floor.</p>
+      <h4 class="methodology-heading">The export</h4>
+      <p>Generation 1 is every article that cites the work. Generation 2 is every article in Pinakes that cites a generation-1 article; its <em>cites_via</em> column names which one. Each row carries the article's DOI when it has one. Pinakes rebuilds an article's reference rows whenever a publisher re-deposits its list, so anything you code against this file should key on DOIs, not on row numbers.</p>
+      </div>
+    </details>
+
+{% endblock %}
+
+{% block body_scripts %}
+<script src="/static/js/cited-by.js?v={{ version }}" defer></script>
+{% endblock %}
