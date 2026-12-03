@@ -154,6 +154,9 @@ def deep_fetch_journal(issn, name):
     }
     inserted = updated = 0
     page = 0
+    # As in fetcher.fetch_journal: stamp the last-fetch date only after a
+    # complete walk, because it sets the next incremental run's window.
+    completed = False
 
     while True:
         try:
@@ -168,6 +171,7 @@ def deep_fetch_journal(issn, name):
         data = resp.json().get("message", {})
         items = data.get("items", [])
         if not items:
+            completed = True
             break
 
         fills = []
@@ -209,11 +213,15 @@ def deep_fetch_journal(issn, name):
 
         next_cursor = data.get("next-cursor")
         if not next_cursor or len(items) < ROWS_PER_PAGE:
+            completed = True
             break
         params["cursor"] = next_cursor
         time.sleep(0.5)
 
-    update_fetch_log(name)
+    if completed:
+        update_fetch_log(name)
+    else:
+        log.warning("  %s — incomplete walk: last-fetch date left unchanged", name)
     log.info("  %s — %d new, %d rows filled", name, inserted, updated)
     return inserted, updated
 

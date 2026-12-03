@@ -209,6 +209,11 @@ def fetch_journal(issn, since_date=None):
 
     total_added = 0
     page = 0
+    # Stamp the last-fetch date only when pagination reaches its natural end.
+    # fetch_all turns that date into the next run's from-pub-date filter, so
+    # stamping it after a failed page moves the window past articles that were
+    # never fetched, and the incremental run never reaches them again.
+    completed = False
 
     while True:
         try:
@@ -221,6 +226,7 @@ def fetch_journal(issn, since_date=None):
         data = resp.json().get("message", {})
         items = data.get("items", [])
         if not items:
+            completed = True
             break
 
         for item in items:
@@ -259,13 +265,22 @@ def fetch_journal(issn, since_date=None):
 
         next_cursor = data.get("next-cursor")
         if not next_cursor or len(items) < ROWS_PER_PAGE:
+            completed = True
             break
 
         params["cursor"] = next_cursor
         time.sleep(0.5)
 
-    update_fetch_log(journal_name)
-    log.info("Done: %s — %d new articles", journal_name, total_added)
+    if completed:
+        update_fetch_log(journal_name)
+        log.info("Done: %s — %d new articles", journal_name, total_added)
+    else:
+        # Rows inserted before the failure stay. upsert_article is
+        # insert-or-ignore, so the next run re-reads the same window at the
+        # cost of a few pages; skipping it would lose articles for good.
+        log.warning("Incomplete fetch for %s: last-fetch date left unchanged, "
+                    "so the next run retries this window (%d new articles kept)",
+                    journal_name, total_added)
     return total_added
 
 
