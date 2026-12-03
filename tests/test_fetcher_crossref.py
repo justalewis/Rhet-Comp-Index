@@ -138,6 +138,89 @@ def test_fetch_journal_empty_items_terminates():
     assert n == 0
 
 
+# ── Last-fetch date (the incremental window) ─────────────────────────────────
+#
+# fetch_all turns a journal's last-fetch date into the next run's
+# from-pub-date filter. Stamping it after a failed page would move the window
+# past articles that were never fetched.
+
+
+def _full_page(prefix):
+    return {
+        "message": {
+            "items": [
+                {"DOI": f"10.1234/{prefix}.{i:03d}", "title": [f"Article {i}"]}
+                for i in range(fetcher.ROWS_PER_PAGE)
+            ],
+            "next-cursor": f"{prefix}-page-2",
+        }
+    }
+
+
+@responses.activate
+def test_fetch_journal_failure_leaves_last_fetch_date_alone(monkeypatch):
+    monkeypatch.setattr(fetcher.time, "sleep", lambda *a, **k: None)
+    for _ in range(fetcher._MAX_RETRIES):
+        responses.add(responses.GET, fetcher.CROSSREF_BASE, status=429)
+    with patch.object(fetcher, "update_fetch_log") as stamp:
+        n = fetcher.fetch_journal(issn="0010-0994", since_date=None)
+    assert n == 0
+    stamp.assert_not_called()
+
+
+@responses.activate
+def test_fetch_journal_complete_run_stamps_last_fetch_date():
+    responses.add(
+        responses.GET, fetcher.CROSSREF_BASE,
+        json={"message": {"items": [], "next-cursor": None}},
+        status=200,
+    )
+    with patch.object(fetcher, "update_fetch_log") as stamp:
+        fetcher.fetch_journal(issn="0010-0994", since_date=None)
+    stamp.assert_called_once()
+
+
+@responses.activate
+def test_fetch_journal_partial_failure_keeps_rows_but_not_the_date(monkeypatch):
+    """Page 1 lands, page 2 is rate-limited past the retry budget."""
+    monkeypatch.setattr(fetcher.time, "sleep", lambda *a, **k: None)
+    responses.add(responses.GET, fetcher.CROSSREF_BASE, json=_full_page("partial"), status=200)
+    for _ in range(fetcher._MAX_RETRIES):
+        responses.add(responses.GET, fetcher.CROSSREF_BASE, status=429)
+    with patch.object(fetcher, "update_fetch_log") as stamp, \
+         patch.object(fetcher, "upsert_article", return_value=1) as upsert:
+        n = fetcher.fetch_journal(issn="0010-0994", since_date=None)
+    assert n == fetcher.ROWS_PER_PAGE
+    assert upsert.call_count == fetcher.ROWS_PER_PAGE
+    stamp.assert_not_called()
+
+
+@responses.activate
+def test_deep_fetch_partial_failure_leaves_last_fetch_date_alone(monkeypatch):
+    import deep_refresh
+    monkeypatch.setattr(deep_refresh.time, "sleep", lambda *a, **k: None)
+    responses.add(responses.GET, deep_refresh.CROSSREF_BASE, json=_full_page("deep"), status=200)
+    responses.add(responses.GET, deep_refresh.CROSSREF_BASE, status=500)
+    with patch.object(deep_refresh, "update_fetch_log") as stamp, \
+         patch.object(deep_refresh, "upsert_article", return_value=1):
+        inserted, _ = deep_refresh.deep_fetch_journal("0010-0994", "College Composition and Communication")
+    assert inserted == deep_refresh.ROWS_PER_PAGE
+    stamp.assert_not_called()
+
+
+@responses.activate
+def test_deep_fetch_complete_walk_stamps_last_fetch_date():
+    import deep_refresh
+    responses.add(
+        responses.GET, deep_refresh.CROSSREF_BASE,
+        json={"message": {"items": [], "next-cursor": None}},
+        status=200,
+    )
+    with patch.object(deep_refresh, "update_fetch_log") as stamp:
+        deep_refresh.deep_fetch_journal("0010-0994", "College Composition and Communication")
+    stamp.assert_called_once()
+
+
 # ── Malformed input ──────────────────────────────────────────────────────────
 
 
