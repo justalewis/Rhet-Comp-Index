@@ -22,9 +22,10 @@
       </span>
     </div>
 
-    {# Author names are stored "Last, First [Middle]" in the DB, so the surname
-       is everything before the first comma. The earlier `.split()[-1]`
-       returned the first name on comma-formatted entries. For a redacted
+    {# Author names are stored "Given Family" (author_names.normalize_authors
+       rewrites "Family, Given" on the way in and fix_author_strings.py did the
+       old rows), so the surname is the last word. The comma branch covers the
+       few legacy strings it could not read with confidence. For a redacted
        author there is no surname to surface — use a neutral label. #}
     {% set author_surname = 'This Scholar' if is_redacted else (author_name.split(',')[0] if ',' in author_name else author_name.split()[-1]).strip() %}
     {# The CompPile-by-author search is a name-based external lookup; it makes
