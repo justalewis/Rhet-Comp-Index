@@ -19,6 +19,7 @@ from flask import (
 )
 
 from health import APP_VERSION
+from surnames import surname
 
 log = logging.getLogger(__name__)
 
@@ -441,7 +442,7 @@ def _bibtex_key(article):
     """Generate a BibTeX key: firstauthorlastname + year + firsttitleword."""
     authors = article.get("authors") or ""
     first_author = authors.split(";")[0].strip() if authors else "unknown"
-    last_word = re.sub(r"[^a-z0-9]", "", first_author.split()[-1].lower()) if first_author.split() else "unknown"
+    last_word = re.sub(r"[^a-z0-9]", "", surname(first_author).lower()) if first_author.split() else "unknown"
 
     year = ""
     pub_date = article.get("pub_date") or ""

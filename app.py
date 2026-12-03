@@ -43,6 +43,7 @@ from flask_compress import Compress
 from monitoring import init_sentry
 from rate_limit import limiter
 from auth import admin_token_configured
+from surnames import surname
 
 from db import (
     init_db, get_articles, get_article_counts, get_total_count,
@@ -265,6 +266,7 @@ def create_app() -> Flask:
     flask_app.jinja_env.filters["format_period"] = format_period
     flask_app.jinja_env.filters["display_date"]  = display_date
     flask_app.jinja_env.filters["redact_authors"] = redact_authors
+    flask_app.jinja_env.filters["surname"]        = surname
 
     # Context
     flask_app.context_processor(inject_globals)

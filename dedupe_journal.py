@@ -46,6 +46,7 @@ import unicodedata
 
 from db import get_conn, init_db
 from db.citations import update_citation_counts
+from surnames import surname
 
 JOURNAL = "Reflections: A Journal of Community-Engaged Writing and Rhetoric"
 
@@ -69,10 +70,11 @@ def compact(nt):
 
 
 def author_key(authors):
-    """Surnames, as a set: the last token of each semicolon-separated name."""
+    """Surnames, as a set: the last token of each semicolon-separated name,
+    skipping a generational suffix ("Victor Villanueva Jr." -> "villanueva")."""
     out = set()
     for name in (authors or "").split(";"):
-        toks = norm_title(name).split()
+        toks = norm_title(surname(name)).split() or norm_title(name).split()
         if toks:
             out.add(toks[-1])
     return frozenset(out)

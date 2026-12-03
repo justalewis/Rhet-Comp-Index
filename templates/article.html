@@ -243,7 +243,7 @@
       {%- set raw_authors = r.authors or '' %}
       {%- set first = raw_authors.split(';')[0].strip() if raw_authors else '' %}
       {%- set is_red = first.startswith('Redacted Author ') %}
-      {%- set last_name = first.split()[-1] if first.split() else '' %}
+      {%- set last_name = first | surname %}
       {%- set multi = ';' in raw_authors %}
       <li class="citation-item">
         <div class="citation-byline">

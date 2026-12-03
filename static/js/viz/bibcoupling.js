@@ -12,6 +12,7 @@ import { escapeHtml, positionTooltip, showNetInfobar, clearNetInfobar } from "..
 import { journalColor, citnetJournalColor, chrome } from "../utils/colors.js";
 import { renderJournalLegend } from "../utils/legend.js";
 import { applyHighlight, clearHighlight } from "../utils/highlight.js";
+import { surname } from "../shared/authors.js";
 
 
 let bibcoupSimulation   = null;
@@ -171,7 +172,7 @@ function renderBibcoupling(container, data) {
       const year  = d.pub_date ? d.pub_date.slice(0, 4) : '';
       const auth  = d.authors || '';
       const first = auth.split(';')[0].trim();
-      const last  = first.split(' ').filter(Boolean).pop() || '';
+      const last  = surname(first);
       const byline = last
         + (auth.includes(';') ? ' et al.' : '')
         + (year ? ` (${year})` : '');
@@ -253,7 +254,7 @@ function renderBibcoupling(container, data) {
     .text(d => {
       const auth  = d.authors || '';
       const first = auth.split(';')[0].trim();
-      return first.split(' ').filter(Boolean).pop() || '';
+      return surname(first);
     })
     .attr('dy',           d => rScale(d.coupling_strength) + 10)
     .attr('text-anchor',  'middle')

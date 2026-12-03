@@ -3,6 +3,7 @@ import { setLoading, setError, fetchJson, escapeHtml, GROUP_COLORS, enableZoomPa
 import { renderFilterBar, filterParams } from "../shared/filters.js";
 import { renderExportToolbar } from "../shared/export.js";
 import { chrome } from "../utils/theme.js";
+import { firstAuthorSurname } from "../shared/authors.js";
 
 let _filtersWired_loadDsSharedFoundations = false;
 
@@ -73,7 +74,7 @@ function renderNetwork(data) {
     .attr('pointer-events', 'none')
     .attr('paint-order', 'stroke').attr('stroke', chrome().halo).attr('stroke-width', 3)
     .text(d => {
-      const auth = d.authors ? d.authors.split(';')[0].trim().split(' ').slice(-1)[0] : '';
+      const auth = firstAuthorSurname(d.authors);
       return (auth || (d.title || '').slice(0, 18)) + (d.year ? ' ' + d.year : '');
     });
 

@@ -10,6 +10,7 @@ import { getJson, loadErrorHtml } from "../shared/load.js";
 import { escapeHtml, positionTooltip, showNetInfobar, clearNetInfobar } from "../utils/tooltips.js";
 import { journalColor, citnetJournalColor } from "../utils/colors.js";
 import { applyHighlight, clearHighlight } from "../utils/highlight.js";
+import { surname } from "../shared/authors.js";
 
 
 let _exportWired_loadCitations = false;
@@ -85,7 +86,7 @@ async function loadCitations() {
     const year = item.pub_date ? item.pub_date.slice(0, 4) : '';
     const authors = item.authors || '';
     const firstAuthor = authors.split(';')[0].trim();
-    const lastName = firstAuthor.split(' ').filter(Boolean).pop() || '';
+    const lastName = surname(firstAuthor);
     const multiAuthor = authors.includes(';');
     const byline = lastName
       ? (lastName + (multiAuthor ? ' et al.' : '') + (year ? ` (${year})` : ''))

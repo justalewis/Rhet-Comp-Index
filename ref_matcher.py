@@ -44,6 +44,7 @@ import unicodedata
 
 from db import get_conn, init_db, update_citation_counts
 from db.cited_by import normalize_title
+from surnames import surname
 
 log = logging.getLogger(__name__)
 
@@ -78,10 +79,8 @@ def _surnames(authors):
         name = name.strip()
         if not name or name.startswith("Redacted Author"):
             continue
-        if "," in name:                       # "Last, First"
-            last = name.split(",")[0]
-        else:
-            last = name.split()[-1]
+        # "First Last", "First Last Jr.", or a legacy "Last, First"
+        last = surname(name, inverted=True)
         w = _ascii_words(last)
         if w and len(w[-1]) >= 2:
             out.add(w[-1])

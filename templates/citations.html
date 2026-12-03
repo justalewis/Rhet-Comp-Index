@@ -72,6 +72,7 @@
 <script type="module">
 import { escapeHtml } from "/static/js/utils/tooltips.js";
 import { getJson, loadErrorMessage } from "/static/js/shared/load.js";
+import { firstAuthorSurname } from "/static/js/shared/authors.js";
 
 const FOCAL_ID   = {{ article.id }};
 const ALL_JOURNALS = {{ all_journals | tojson | safe }};
@@ -239,9 +240,7 @@ function renderGraph(data) {
   nodeG.filter(d => d.id === focal_id || (d.internal_cited_by_count || 0) >= labelCutoff)
     .append('text')
       .text(d => {
-        const lastName = d.authors
-          ? d.authors.split(';')[0].trim().split(' ').pop()
-          : '';
+        const lastName = firstAuthorSurname(d.authors);
         const year = d.pub_date ? d.pub_date.slice(0, 4) : '';
         return lastName && year ? `${lastName} (${year})` : d.title.slice(0, 22);
       })
