@@ -3,6 +3,7 @@ import { setLoading, setError, fetchJson, escapeHtml, GROUP_COLORS } from "../sh
 import { renderFilterBar, filterParams } from "../shared/filters.js";
 import { renderExportToolbar } from "../shared/export.js";
 import { chrome } from "../utils/theme.js";
+import { firstAuthorSurname } from "../shared/authors.js";
 
 // Cap routes shown alongside the global path so columns stay readable.
 const MAX_VISIBLE_ROUTES = 3;
@@ -135,7 +136,7 @@ function renderRoutes(data) {
 
       // Label sits in the right-side gutter of the column so it never
       // overpaints the connector line. Anchor 'start' from x + 10.
-      const lbl = art.authors ? art.authors.split(';')[0].trim().split(' ').slice(-1)[0] : '';
+      const lbl = firstAuthorSurname(art.authors);
       const yr  = art.year || '';
       const labelText = lbl + (yr ? ' (' + yr + ')' : '');
 

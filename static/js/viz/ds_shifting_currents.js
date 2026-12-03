@@ -3,6 +3,7 @@ import { setLoading, setError, fetchJson, escapeHtml, GROUP_COLORS } from "../sh
 import { renderFilterBar, filterParams } from "../shared/filters.js";
 import { renderExportToolbar } from "../shared/export.js";
 import { chrome } from "../utils/theme.js";
+import { firstAuthorSurname } from "../shared/authors.js";
 
 let _filtersWired_loadDsShiftingCurrents = false;
 
@@ -79,7 +80,7 @@ function renderPaths(data) {
       // Label (clickable)
       const a = svg.append('a').attr('href', '/article/' + art.id);
       const lbl = (art.title || '#' + art.id);
-      const auth = art.authors ? art.authors.split(';')[0].trim().split(' ').slice(-1)[0] : '';
+      const auth = firstAuthorSurname(art.authors);
       const yr = art.year || '';
       a.append('text').attr('x', x).attr('y', y + 22).attr('text-anchor', 'middle')
         .attr('font-size', 9).attr('fill', chrome().ink)

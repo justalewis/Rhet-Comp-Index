@@ -11,6 +11,7 @@ import { enableZoomPan } from "../shared/common.js";
 import { escapeHtml, positionTooltip, showNetInfobar, clearNetInfobar } from "../utils/tooltips.js";
 import { journalColor, citnetJournalColor } from "../utils/colors.js";
 import { applyHighlight, clearHighlight } from "../utils/highlight.js";
+import { firstAuthorSurname } from "../shared/authors.js";
 
 
 let rpData = null;       // full response from /api/citations/reading-path
@@ -571,7 +572,7 @@ function rpExportBibtex() {
   if (!rpData || !rpData.reading_list) return;
   const lines = [];
   rpData.reading_list.forEach(a => {
-    const lastWord = (a.authors || 'unknown').split(';')[0].trim().split(/\s+/).pop().replace(/[^a-z0-9]/gi, '').toLowerCase() || 'unknown';
+    const lastWord = firstAuthorSurname(a.authors || 'unknown').replace(/[^a-z0-9]/gi, '').toLowerCase() || 'unknown';
     const year = (a.pub_date || '').slice(0, 4);
     const firstTitleWord = (a.title || 'untitled').split(/\s+/)[0].replace(/[^a-z0-9]/gi, '').toLowerCase() || 'untitled';
     const key = lastWord + year + firstTitleWord;

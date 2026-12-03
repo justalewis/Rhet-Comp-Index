@@ -6,6 +6,8 @@ import sqlite3
 import logging
 from itertools import combinations
 
+from surnames import surname
+
 from .core import get_conn, year_range_sql
 
 log = logging.getLogger(__name__)
@@ -271,14 +273,15 @@ def get_authors_by_letter(letter):
             a = a.strip()
             if not a:
                 continue
-            parts = a.split()
-            last = parts[-1] if parts else a
+            last = surname(a)
             if last and last[0].upper() == letter:
                 author_counts[a] = author_counts.get(a, 0) + 1
 
     def _sort_key(name):
+        # Surname first, so "Victor Villanueva Jr." sorts among the
+        # Villanuevas rather than under "Jr.".
+        last = surname(name)
         parts = name.strip().split()
-        last = parts[-1] if parts else name
         first = " ".join(parts[:-1]) if len(parts) > 1 else ""
         return (last.upper(), first.upper())
 

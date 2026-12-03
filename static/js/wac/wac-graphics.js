@@ -1,5 +1,6 @@
 // wac-graphics.js — D3 SVG panels for the WAC dashboard.
 import { enableZoomPan, enableDrag } from "../shared/common.js";
+import { surname } from "../shared/authors.js";
 import {
   register, getJSON, loading, showError, $, escapeHtml,
   TYPE_COLORS, TYPE_LABEL, palette, showTip, moveTip, hideTip, fmt,
@@ -189,7 +190,7 @@ register("editor-network", async (card) => {
     shape: (n) => n.role === "author" ? "circle" : "rect",
     color: (n) => n.role === "author" ? "#b38a6a" : (n.role === "both" ? "#7a4560" : "#3a5a28"),
     labelShow: (n) => n.role !== "author" && (n.weight || 0) >= 12,
-    label: (n) => n.id.split(" ").slice(-1)[0],
+    label: (n) => surname(n.id),
     tooltip: (n) => "<strong>" + escapeHtml(n.id) + "</strong><br>" +
       (n.role === "author" ? "contributor · in " + n.weight + " editor link(s)"
         : (n.role === "both" ? "editor &amp; author" : "editor") + " · links " + n.weight + " contributors"),

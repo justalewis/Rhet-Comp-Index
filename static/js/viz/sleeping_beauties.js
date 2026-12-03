@@ -10,6 +10,7 @@ import { getJson, loadErrorHtml } from "../shared/load.js";
 import { escapeHtml, positionTooltip, showNetInfobar, clearNetInfobar } from "../utils/tooltips.js";
 import { journalColor, citnetJournalColor, chrome } from "../utils/colors.js";
 import { applyHighlight, clearHighlight } from "../utils/highlight.js";
+import { surname } from "../shared/authors.js";
 
 
 let sbDetailChart = null;
@@ -95,7 +96,7 @@ function renderSleepingBeauties(container, data) {
     const year = art.pub_date ? art.pub_date.slice(0, 4) : '';
     const auth = art.authors || '';
     const first = auth.split(';')[0].trim();
-    const last = first.split(' ').filter(Boolean).pop() || '';
+    const last = surname(first);
     const byline = last + (auth.includes(';') ? ' et al.' : '');
 
     // Build a sparkline from citation timeline. Bars are dim during the
@@ -167,7 +168,7 @@ function showSleepingBeautyDetail(art) {
   const year = art.pub_date ? art.pub_date.slice(0, 4) : '';
   const auth = art.authors || '';
   const first = auth.split(';')[0].trim();
-  const last = first.split(' ').filter(Boolean).pop() || '';
+  const last = surname(first);
   const byline = last + (auth.includes(';') ? ' et al.' : '');
 
   document.getElementById('sb-detail-title').textContent = art.title;
