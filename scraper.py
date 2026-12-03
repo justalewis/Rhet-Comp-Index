@@ -29,6 +29,7 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 from db import init_db, get_conn, upsert_article, update_fetch_log
 from journals import SCRAPE_JOURNALS, RSS_JOURNALS
 from tagger import auto_tag
+from author_names import normalize_authors
 from monitoring import capture_fetcher_error
 
 SOURCE_NAME = "scrape"
@@ -417,7 +418,7 @@ def scrape_kairos():
                         oa_url = ?
                     WHERE url = ? AND journal = ?
                       AND (authors IS NULL OR abstract IS NULL)
-                """, (art.get("authors"), art.get("abstract"), tags,
+                """, (normalize_authors(art.get("authors")), art.get("abstract"), tags,
                       art["url"], art["url"], name))
                 backfilled += cur.rowcount
         conn.commit()
@@ -724,7 +725,7 @@ def scrape_praxis():
                         oa_url = ?
                     WHERE url = ? AND journal = 'Praxis: A Writing Center Journal'
                       AND (authors IS NULL OR abstract IS NULL)
-                """, (art["authors"], art["abstract"], tags,
+                """, (normalize_authors(art["authors"]), art["abstract"], tags,
                       art["url"], art["url"]))
                 backfilled += cur.rowcount
         conn.commit()
@@ -1491,7 +1492,7 @@ def scrape_bwe():
                 issue_new += 1
             else:
                 # Backfill existing records missing authors/abstract
-                authors = article.get("authors")
+                authors = normalize_authors(article.get("authors"))
                 abstract = article.get("abstract")
                 if authors or abstract:
                     with get_conn() as conn:
@@ -2074,7 +2075,7 @@ def scrape_enculturation():
                    SET authors = COALESCE(?, authors),
                        pub_date = COALESCE(?, pub_date)
                    WHERE url = ?""",
-                (article.get("authors"), article.get("pub_date"), article["url"]),
+                (normalize_authors(article.get("authors")), article.get("pub_date"), article["url"]),
             )
     conn.commit()
     conn.close()
@@ -2447,7 +2448,7 @@ def scrape_kb_journal():
                         oa_url = ?
                     WHERE url = ? AND journal = ?
                       AND (authors IS NULL OR abstract IS NULL)
-                """, (art["authors"], art["abstract"], tags,
+                """, (normalize_authors(art["authors"]), art["abstract"], tags,
                       art["url"], art["url"], name))
                 backfilled += cur.rowcount
         conn.commit()
@@ -2783,7 +2784,7 @@ def scrape_comp_studies():
                     SET authors = ?, tags = COALESCE(?, tags)
                     WHERE url = ? AND journal = 'Composition Studies'
                       AND authors IS NULL
-                """, (art["authors"], auto_tag(art["title"], None), art["url"]))
+                """, (normalize_authors(art["authors"]), auto_tag(art["title"], None), art["url"]))
                 backfilled += cur.rowcount
         conn.commit()
     if backfilled:
