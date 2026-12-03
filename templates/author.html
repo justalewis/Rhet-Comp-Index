@@ -22,12 +22,14 @@
       </span>
     </div>
 
-    {# Author names are stored "Given Family", so the surname is the last word,
-       skipping a generational suffix ("Victor Villanueva Jr." -> Villanueva;
-       see surnames.py). inverted=True still reads the few legacy "Family,
-       Given" strings, where the surname is everything before the first comma.
-       For a redacted author there is no surname to surface — use a neutral
-       label. #}
+    {# Author names are stored "Given Family" (author_names.normalize_authors
+       rewrites "Family, Given" on the way in and fix_author_strings.py did the
+       old rows), so the surname is the last word, skipping a generational
+       suffix ("Victor Villanueva Jr." -> Villanueva; see surnames.py).
+       inverted=True still reads the few legacy "Family, Given" strings the
+       normalizer could not read with confidence, where the surname is
+       everything before the first comma. For a redacted author there is no
+       surname to surface — use a neutral label. #}
     {% set author_surname = 'This Scholar' if is_redacted else author_name | surname(inverted=True) %}
     {# The CompPile-by-author search is a name-based external lookup; it makes
        no sense for a redacted author (the name is gone), so hide it. #}

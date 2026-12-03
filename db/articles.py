@@ -41,6 +41,13 @@ def upsert_article(url, doi, title, authors, abstract, pub_date, journal, source
             log.warning("Refusing article with non-http(s) url: %r (%s)", url, journal)
             return 0
         oa_url = safe_link(oa_url)
+        # Author-string choke-point: every reader splits authors on ";" and
+        # takes the last word as the surname, so "Family, Given" and
+        # "A B, C D, and E F" are rewritten to "Given Family; Given Family"
+        # here. Runs before suppression so a redacted name is matched in the
+        # same form it is stored in.
+        from author_names import normalize_authors
+        authors = normalize_authors(authors, from_crossref=(source == "crossref"))
         # Author-redaction choke-point: a redacted author's newly-published
         # work must come in already suppressed, or the next fetch resurrects
         # the name. apply_suppression is exact-match and exception-safe.
